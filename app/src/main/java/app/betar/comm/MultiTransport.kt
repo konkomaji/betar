@@ -93,6 +93,9 @@ class MultiTransport(
 
     fun connectedPeerCount(): Int = ble.connectedPeerCount() + wifiDirect.connectedPeerCount()
 
+    /** Global handles of every currently tracked peer, both links. */
+    fun connectedPeerHandles(): List<ULong> = globalToLocal.keys.toList()
+
     /** Running if either link is -- matches [start]'s "one link failing doesn't stop the mesh." */
     fun isRunning(): Boolean = ble.isRunning() || wifiDirect.isRunning()
 

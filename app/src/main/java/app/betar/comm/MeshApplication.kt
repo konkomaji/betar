@@ -9,6 +9,7 @@ import app.betar.comm.messaging.GroupMessenger
 import app.betar.comm.messaging.NotesMessenger
 import app.betar.comm.messaging.RatingsMessenger
 import app.betar.comm.nostr.RelayBridge
+import app.betar.comm.onion.OnionService
 import uniffi.mesh_core.FfiIdentity
 
 /**
@@ -35,7 +36,20 @@ import uniffi.mesh_core.FfiIdentity
  * framing, the direct successor to the old `CivicPost.kt`.
  */
 class MeshApplication : Application() {
-    val coordinator: MeshCoordinator by lazy { MeshCoordinator(this) }
+    val coordinator: MeshCoordinator by lazy {
+        MeshCoordinator(this).also { c ->
+            // Attached at construction so no link event can arrive before the onion side
+            // channel exists. See OnionService's class doc: relaying itself is still opt-in.
+            c.sideChannel = OnionService(this, identity, c).also { onionServiceRef = it }
+        }
+    }
+
+    @Volatile
+    private var onionServiceRef: OnionService? = null
+
+    /** Onion-routing fallback (`onion/OnionService.kt`). Created together with [coordinator]. */
+    val onionService: OnionService
+        get() = onionServiceRef ?: coordinator.let { onionServiceRef!! }
     val identity: FfiIdentity by lazy { KeystoreIdentityStore.loadOrCreate(this) }
     val directMessenger: DirectMessenger by lazy { DirectMessenger(this, identity, coordinator) }
     val broadcastMessenger: BroadcastMessenger by lazy { BroadcastMessenger(coordinator) }

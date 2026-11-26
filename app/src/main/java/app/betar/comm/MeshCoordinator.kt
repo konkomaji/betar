@@ -30,6 +30,23 @@ class MeshCoordinator(private val context: Context) {
     val transport = MultiTransport(ble, wifiDirect)
     private val node: FfiMeshNode
 
+    /**
+     * Gets first look at every link event, ahead of [FfiMeshNode]. Used by
+     * [app.betar.comm.onion.OnionService] for onion frames, which share the BLE/Wi-Fi links with
+     * mesh frames but aren't mesh frames. Mesh frames always start with `WIRE_VERSION` (`1`), so
+     * a side channel that claims only other first bytes can never swallow one.
+     */
+    interface SideChannel {
+        fun onPeerConnected(peerHandle: ULong)
+
+        /** Return true if this frame was handled here and must not reach [FfiMeshNode]. */
+        fun onFrame(peerHandle: ULong, bytes: ByteArray): Boolean
+        fun onPeerLost(peerHandle: ULong)
+    }
+
+    @Volatile
+    var sideChannel: SideChannel? = null
+
     init {
         val masterKey = KeystoreMasterKey.loadOrCreate(context)
         val dbPath = File(context.filesDir, "mesh-store.redb").absolutePath
@@ -38,15 +55,29 @@ class MeshCoordinator(private val context: Context) {
             override fun onPeerConnected(peerHandle: ULong) {
                 runCatching { node.onPeerConnected(peerHandle) }
                     .onFailure { e -> logFfiFailure("onPeerConnected", peerHandle, e) }
+                sideChannel?.let { side ->
+                    runCatching { side.onPeerConnected(peerHandle) }
+                        .onFailure { e -> Log.w(TAG, "sideChannel.onPeerConnected($peerHandle) failed", e) }
+                }
             }
 
             override fun onFrame(peerHandle: ULong, bytes: ByteArray) {
+                val handled = sideChannel?.let { side ->
+                    runCatching { side.onFrame(peerHandle, bytes) }
+                        .onFailure { e -> Log.w(TAG, "sideChannel.onFrame($peerHandle) failed", e) }
+                        .getOrDefault(false)
+                } ?: false
+                if (handled) return
                 runCatching { node.onFrame(peerHandle, bytes, nowSeconds()) }
                     .onFailure { e -> logFfiFailure("onFrame(${bytes.size}B)", peerHandle, e) }
             }
 
             override fun onPeerLost(peerHandle: ULong) {
                 node.onPeerLost(peerHandle)
+                sideChannel?.let { side ->
+                    runCatching { side.onPeerLost(peerHandle) }
+                        .onFailure { e -> Log.w(TAG, "sideChannel.onPeerLost($peerHandle) failed", e) }
+                }
             }
         }
     }

@@ -16,14 +16,9 @@ private const val TAG = "OnionRelay"
  * nothing in this app calls [buildOnionPacket] from the default Direct-message send path, this
  * object just makes the crypto usable from Kotlin at all.
  *
- * **What is and isn't wired up, stated plainly:** route selection, that is, *which* nearby
- * relays to route through and in what order, is deliberately not decided here, the same
- * division `core/src/crypto/onion.rs`'s own doc comment draws ("a native/app-layer concern").
- * There is also no peer-discovery or relay-capability-advertisement mechanism yet for a caller
- * to build a real route from, and no forwarding wiring into `MeshCoordinator`/`FfiMeshNode` for
- * an intermediate hop to actually relay a [FfiOnionPeel.Forward] packet onward over the mesh.
- * Building those is its own follow-up; what exists today is a correct, tested way to wrap and
- * unwrap a payload in onion layers once a caller has both a route and a transport for it.
+ * These are the stateless building blocks. Since 2026-11-27, the live wiring (relay hellos,
+ * intermediate-hop forwarding through `FfiOnionRouter`, exit delivery into the mesh, route
+ * building from neighbor relays) lives in [OnionService], which documents its own limits.
  */
 object OnionRelay {
     /** Exactly how many hops [buildOnionPacket] requires `route` to have, every time. Query

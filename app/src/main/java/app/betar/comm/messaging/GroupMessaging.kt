@@ -2,7 +2,10 @@ package app.betar.comm.messaging
 
 import android.content.Context
 import android.util.Log
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import app.betar.comm.KeystoreMasterKey
 import app.betar.comm.KeystoreSecretBox
 import app.betar.comm.MeshCoordinator
@@ -11,6 +14,7 @@ import uniffi.mesh_core.FfiAddMemberOutput
 import uniffi.mesh_core.FfiIdentity
 import uniffi.mesh_core.FfiMlsGroupHandle
 import uniffi.mesh_core.FfiMlsMember
+import uniffi.mesh_core.FfiRemoveMemberOutput
 import uniffi.mesh_core.envelopeUnpack
 
 private const val TAG = "GroupMessaging"
@@ -28,6 +32,11 @@ private const val GROUP_PREFS_NAME = "mesh_groups"
 private const val GROUP_IDS_PREFS_KEY = "group_ids"
 private const val GROUP_IDS_DELIMITER = ","
 
+/** How many consecutive undecryptable group envelopes (with no successful decrypt in between)
+ *  before [GroupSession.possiblyLostAccess] turns on. See that property's doc for why this is a
+ *  heuristic, not a definite "you were removed" signal. */
+private const val LOST_ACCESS_FAILURE_THRESHOLD = 3
+
 data class GroupPost(val text: String, val idHex: String)
 
 /** One joined/founded MLS group's live state -- `handle` is a real, mutable `FfiMlsGroupHandle`
@@ -38,6 +47,26 @@ class GroupSession(val label: String, internal val handle: FfiMlsGroupHandle) {
     val groupIdHex: String = handle.groupIdHex()
     val posts = mutableStateListOf<GroupPost>()
     internal val seenEnvelopeIds = mutableSetOf<String>()
+
+    /** Consecutive envelopes for this group that failed to decrypt. Reset to 0 on any successful
+     *  decrypt or applied Commit. */
+    internal var consecutiveOpenFailures = 0
+
+    /** False until [GroupMessenger.pollForNewPosts] has done this session's first full pass over
+     *  the store; failures during that pass don't count (see the comment there). */
+    internal var backlogScanned = false
+
+    /**
+     * True once [LOST_ACCESS_FAILURE_THRESHOLD] envelopes in a row for this group failed to
+     * decrypt. **A heuristic, not a definite signal, stated plainly:** a removed member never
+     * receives the removal Commit (by design, see `groups.rs`'s `remove_member` doc), so no
+     * message can tell this device "you were removed." What it *can* observe is new group traffic
+     * it can no longer read. The same symptom also happens when this device simply hasn't applied
+     * a Commit someone else made (add/remove/self-update), so the UI copy names both causes and
+     * never claims removal outright.
+     */
+    var possiblyLostAccess by mutableStateOf(false)
+        internal set
 }
 
 /**
@@ -70,8 +99,18 @@ class GroupSession(val label: String, internal val handle: FfiMlsGroupHandle) {
  * **Not done, stated plainly:** unsigned application content is not a concern here (MLS
  * application messages are inherently signed by the sending member's credential, unlike
  * Broadcast/Channel, this is the one messaging mode that already has real sender authenticity);
- * no member-removal/self-update/external-commit UI (the underlying `groups.rs` doesn't support
- * them yet either); no QR-code KeyPackage/Welcome exchange.
+ * no external-commit support (`groups.rs` doesn't build it either, see `docs/PROGRESS.md`
+ * 2026-11-02); no QR-code KeyPackage/Welcome exchange.
+ *
+ * **Member removal and self-update, wired 2026-11-27:** [removeMember] and [selfUpdate] call the
+ * real `FfiMlsGroupHandle::removeMember`/`selfUpdate` (openmls, `core/src/groups.rs`). Both return
+ * a Commit that, like [addMember]'s, is shared out-of-band with every *other* remaining member and
+ * applied there via [processCommit]. The removed member is deliberately never sent that Commit,
+ * so it has no direct way to learn it was removed; [GroupSession.possiblyLostAccess] is the honest
+ * stand-in (see its doc). [leaveGroup] is local-only: it deletes this device's copy of the group
+ * (snapshot, wrapped signer, label). MLS has no "leave" a member can complete alone (RFC 9420
+ * needs another member to commit the removal), so leaving does not remove this device from
+ * anyone else's view of the group, and the UI says so.
  */
 class GroupMessenger(
     private val context: Context,
@@ -175,10 +214,68 @@ class GroupMessenger(
         return try {
             session.handle.processCommit(bytes)
             snapshotSession(session)
+            // Caught up on an epoch change; earlier unreadable posts may have been exactly this.
+            session.consecutiveOpenFailures = 0
+            session.possiblyLostAccess = false
             true
         } catch (e: Exception) {
             Log.w(TAG, "processCommit failed", e)
             false
+        }
+    }
+
+    /** Remove the member whose identity fingerprint is [targetFingerprintHex] (the hex
+     *  `FfiIdentity.fingerprintHex` shown on their profile). Returns the Commit to share with every
+     *  *remaining* member, never the removed one. Null on a malformed fingerprint, a fingerprint
+     *  that isn't in the group, or an attempt to remove yourself (use [leaveGroup] for that). */
+    fun removeMember(session: GroupSession, targetFingerprintHex: String): FfiRemoveMemberOutput? {
+        val target = targetFingerprintHex.trim().lowercase()
+        if (hexToBytes(target) == null) return null
+        if (target == identity.fingerprintHex().lowercase()) {
+            Log.w(TAG, "removeMember: refusing to remove self -- use leaveGroup")
+            return null
+        }
+        val output = try {
+            session.handle.removeMember(target)
+        } catch (e: Exception) {
+            Log.w(TAG, "removeMember failed", e)
+            return null
+        }
+        snapshotSession(session) // removeMember already merged the commit locally
+        return output
+    }
+
+    /** Rotate this device's own leaf key in the group (fresh HPKE keypair: a key that leaked
+     *  before can't read messages sent after the other members apply this). Returns the Commit
+     *  bytes to share with every other member, or null on failure. */
+    fun selfUpdate(session: GroupSession): ByteArray? {
+        val output = try {
+            session.handle.selfUpdate()
+        } catch (e: Exception) {
+            Log.w(TAG, "selfUpdate failed", e)
+            return null
+        }
+        snapshotSession(session)
+        return output.commitBytes
+    }
+
+    /** Delete this device's local copy of the group: snapshot file, wrapped signer, label, and the
+     *  in-memory session. **Local-only**, see the class doc: other members still count this device
+     *  as a member until one of them calls [removeMember]. */
+    fun leaveGroup(session: GroupSession) {
+        sessions.remove(session)
+        runCatching { File(snapshotPath(session.groupIdHex)).delete() }
+            .onFailure { Log.w(TAG, "failed to delete snapshot for ${session.groupIdHex}", it) }
+        try {
+            val prefs = context.getSharedPreferences(GROUP_PREFS_NAME, Context.MODE_PRIVATE)
+            val ids = loadPersistedGroupIds(prefs).filter { it != session.groupIdHex }
+            prefs.edit()
+                .putString(GROUP_IDS_PREFS_KEY, ids.joinToString(GROUP_IDS_DELIMITER))
+                .remove("label_${session.groupIdHex}")
+                .remove("signer_${session.groupIdHex}")
+                .apply()
+        } catch (e: Exception) {
+            Log.w(TAG, "failed to clear persisted state for ${session.groupIdHex}", e)
         }
     }
 
@@ -196,6 +293,13 @@ class GroupMessenger(
             return
         }
         snapshotSession(session) // sealAsEnvelope already advanced the ratchet state
+        // MLS can't decrypt this member's own application messages, so without this our own post
+        // would come back through the store in pollForNewPosts, fail to open, and count toward
+        // possiblyLostAccess. Show it locally instead.
+        runCatching { envelopeUnpack(envelopeBytes).idHex }.getOrNull()?.let { idHex ->
+            session.seenEnvelopeIds.add(idHex)
+            session.posts.add(0, GroupPost(text, idHex))
+        }
         try {
             coordinator.node().composeLocal(envelopeBytes, now.toULong())
         } catch (e: Exception) {
@@ -261,6 +365,12 @@ class GroupMessenger(
     fun pollForNewPosts() {
         if (sessions.isEmpty()) return
         val node = coordinator.node()
+        // seenEnvelopeIds is in-memory only, so a session's first pass (app start, or just after
+        // joining) re-reads the whole store: our own past posts (MLS can't open those) and posts
+        // from epochs before we joined all fail there for ordinary reasons. Only failures on
+        // envelopes that arrive after a session's first pass count toward possiblyLostAccess.
+        val countFailuresFor = sessions.filter { it.backlogScanned }.toSet()
+        sessions.forEach { it.backlogScanned = true }
         for (idHex in node.allIdsHex()) {
             val bytes = node.getEnvelopeHex(idHex) ?: continue
             val parsed = try {
@@ -275,8 +385,17 @@ class GroupMessenger(
             val text = try {
                 String(session.handle.openFromEnvelope(bytes), Charsets.UTF_8)
             } catch (e: Exception) {
-                continue // wrong epoch, not yet caught up on a Commit, or corrupted -- don't crash the poll loop
+                // Wrong epoch, not yet caught up on a Commit, removed from the group, or corrupted.
+                // Don't crash the poll loop; do count it toward possiblyLostAccess.
+                if (session !in countFailuresFor) continue
+                session.consecutiveOpenFailures++
+                if (session.consecutiveOpenFailures >= LOST_ACCESS_FAILURE_THRESHOLD) {
+                    session.possiblyLostAccess = true
+                }
+                continue
             }
+            session.consecutiveOpenFailures = 0
+            session.possiblyLostAccess = false
             snapshotSession(session) // openFromEnvelope already advanced the ratchet state
             session.posts.add(0, GroupPost(text, parsed.idHex)) // newest first
         }

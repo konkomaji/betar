@@ -974,6 +974,24 @@ internal open class UniffiVTableCallbackInterfaceFfiMeshTransport(
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // A JNA Library to expose the extern-C FFI definitions.
 // This is an implementation detail which will be called internally by the public API.
 
@@ -1170,9 +1188,13 @@ internal interface UniffiLib : Library {
     ): RustBuffer.ByValue
     fun uniffi_mesh_core_fn_method_ffimlsgrouphandle_process_commit(`ptr`: Pointer,`commitBytes`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
+    fun uniffi_mesh_core_fn_method_ffimlsgrouphandle_remove_member(`ptr`: Pointer,`targetIdentityFingerprintHex`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
     fun uniffi_mesh_core_fn_method_ffimlsgrouphandle_seal(`ptr`: Pointer,`plaintext`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     fun uniffi_mesh_core_fn_method_ffimlsgrouphandle_seal_as_envelope(`ptr`: Pointer,`plaintext`: RustBuffer.ByValue,`priorityTag`: Byte,`ttlHops`: Byte,`expiresAt`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    fun uniffi_mesh_core_fn_method_ffimlsgrouphandle_self_update(`ptr`: Pointer,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     fun uniffi_mesh_core_fn_method_ffimlsgrouphandle_snapshot_to_disk(`ptr`: Pointer,`path`: RustBuffer.ByValue,`masterKey`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
@@ -1194,6 +1216,20 @@ internal interface UniffiLib : Library {
     ): Pointer
     fun uniffi_mesh_core_fn_method_ffimlsmember_signer_bytes(`ptr`: Pointer,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
+    fun uniffi_mesh_core_fn_clone_ffionionrouter(`ptr`: Pointer,uniffi_out_err: UniffiRustCallStatus, 
+    ): Pointer
+    fun uniffi_mesh_core_fn_free_ffionionrouter(`ptr`: Pointer,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
+    fun uniffi_mesh_core_fn_constructor_ffionionrouter_new(`identity`: Pointer,`transport`: Pointer,uniffi_out_err: UniffiRustCallStatus, 
+    ): Pointer
+    fun uniffi_mesh_core_fn_method_ffionionrouter_forget_peer(`ptr`: Pointer,`peerHandle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
+    fun uniffi_mesh_core_fn_method_ffionionrouter_my_address(`ptr`: Pointer,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    fun uniffi_mesh_core_fn_method_ffionionrouter_on_packet(`ptr`: Pointer,`packet`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    fun uniffi_mesh_core_fn_method_ffionionrouter_register_peer(`ptr`: Pointer,`peerHandle`: Long,`address`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     fun uniffi_mesh_core_fn_clone_ffisession(`ptr`: Pointer,uniffi_out_err: UniffiRustCallStatus, 
     ): Pointer
     fun uniffi_mesh_core_fn_free_ffisession(`ptr`: Pointer,uniffi_out_err: UniffiRustCallStatus, 
@@ -1251,6 +1287,8 @@ internal interface UniffiLib : Library {
     fun uniffi_mesh_core_fn_func_onion_hop_count(uniffi_out_err: UniffiRustCallStatus, 
     ): Int
     fun uniffi_mesh_core_fn_func_onion_peel_layer(`myIdentity`: Pointer,`packet`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    fun uniffi_mesh_core_fn_func_onion_select_route(`candidates`: RustBuffer.ByValue,`destination`: RustBuffer.ByValue,`hopCount`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     fun uniffi_mesh_core_fn_func_verify_content_signature(`verifyingKey`: RustBuffer.ByValue,`message`: RustBuffer.ByValue,`signature`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Byte
@@ -1376,6 +1414,8 @@ internal interface UniffiLib : Library {
     ): Short
     fun uniffi_mesh_core_checksum_func_onion_peel_layer(
     ): Short
+    fun uniffi_mesh_core_checksum_func_onion_select_route(
+    ): Short
     fun uniffi_mesh_core_checksum_func_verify_content_signature(
     ): Short
     fun uniffi_mesh_core_checksum_method_ffichannel_open(
@@ -1490,9 +1530,13 @@ internal interface UniffiLib : Library {
     ): Short
     fun uniffi_mesh_core_checksum_method_ffimlsgrouphandle_process_commit(
     ): Short
+    fun uniffi_mesh_core_checksum_method_ffimlsgrouphandle_remove_member(
+    ): Short
     fun uniffi_mesh_core_checksum_method_ffimlsgrouphandle_seal(
     ): Short
     fun uniffi_mesh_core_checksum_method_ffimlsgrouphandle_seal_as_envelope(
+    ): Short
+    fun uniffi_mesh_core_checksum_method_ffimlsgrouphandle_self_update(
     ): Short
     fun uniffi_mesh_core_checksum_method_ffimlsgrouphandle_snapshot_to_disk(
     ): Short
@@ -1505,6 +1549,14 @@ internal interface UniffiLib : Library {
     fun uniffi_mesh_core_checksum_method_ffimlsmember_load_group_from_disk(
     ): Short
     fun uniffi_mesh_core_checksum_method_ffimlsmember_signer_bytes(
+    ): Short
+    fun uniffi_mesh_core_checksum_method_ffionionrouter_forget_peer(
+    ): Short
+    fun uniffi_mesh_core_checksum_method_ffionionrouter_my_address(
+    ): Short
+    fun uniffi_mesh_core_checksum_method_ffionionrouter_on_packet(
+    ): Short
+    fun uniffi_mesh_core_checksum_method_ffionionrouter_register_peer(
     ): Short
     fun uniffi_mesh_core_checksum_method_ffisession_decrypt(
     ): Short
@@ -1564,6 +1616,8 @@ internal interface UniffiLib : Library {
     ): Short
     fun uniffi_mesh_core_checksum_constructor_ffimlsmember_new(
     ): Short
+    fun uniffi_mesh_core_checksum_constructor_ffionionrouter_new(
+    ): Short
     fun uniffi_mesh_core_checksum_constructor_ffistore_new(
     ): Short
     fun uniffi_mesh_core_checksum_constructor_ffitransporthub_new(
@@ -1598,6 +1652,9 @@ private fun uniffiCheckApiChecksums(lib: UniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_mesh_core_checksum_func_onion_peel_layer() != 47627.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_mesh_core_checksum_func_onion_select_route() != 33725.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_mesh_core_checksum_func_verify_content_signature() != 43729.toShort()) {
@@ -1771,10 +1828,16 @@ private fun uniffiCheckApiChecksums(lib: UniffiLib) {
     if (lib.uniffi_mesh_core_checksum_method_ffimlsgrouphandle_process_commit() != 35498.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if (lib.uniffi_mesh_core_checksum_method_ffimlsgrouphandle_remove_member() != 55177.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if (lib.uniffi_mesh_core_checksum_method_ffimlsgrouphandle_seal() != 16363.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_mesh_core_checksum_method_ffimlsgrouphandle_seal_as_envelope() != 62611.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_mesh_core_checksum_method_ffimlsgrouphandle_self_update() != 61357.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_mesh_core_checksum_method_ffimlsgrouphandle_snapshot_to_disk() != 12729.toShort()) {
@@ -1793,6 +1856,18 @@ private fun uniffiCheckApiChecksums(lib: UniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_mesh_core_checksum_method_ffimlsmember_signer_bytes() != 56014.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_mesh_core_checksum_method_ffionionrouter_forget_peer() != 60808.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_mesh_core_checksum_method_ffionionrouter_my_address() != 47241.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_mesh_core_checksum_method_ffionionrouter_on_packet() != 55320.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_mesh_core_checksum_method_ffionionrouter_register_peer() != 50496.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_mesh_core_checksum_method_ffisession_decrypt() != 3727.toShort()) {
@@ -1880,6 +1955,9 @@ private fun uniffiCheckApiChecksums(lib: UniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_mesh_core_checksum_constructor_ffimlsmember_new() != 3200.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_mesh_core_checksum_constructor_ffionionrouter_new() != 40661.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_mesh_core_checksum_constructor_ffistore_new() != 14010.toShort()) {
@@ -5694,6 +5772,16 @@ public interface FfiMlsGroupHandleInterface {
     fun `processCommit`(`commitBytes`: kotlin.ByteArray)
     
     /**
+     * Remove a member, identified by their app identity's fingerprint
+     * (`FfiIdentity::fingerprintHex`, same hex-string convention as
+     * [`load_group_from_disk`](FfiMlsMember::load_group_from_disk)'s `group_id_hex`), and
+     * commit immediately. Returns the Commit (wire bytes) to send to the *other* remaining
+     * members — **not** the removed member — via [`process_commit`](Self::process_commit),
+     * mirroring the existing add-member Commit distribution pattern.
+     */
+    fun `removeMember`(`targetIdentityFingerprintHex`: kotlin.String): FfiRemoveMemberOutput
+    
+    /**
      * Seal an application message for the current group. Returns wire bytes. Prefer
      * [`seal_as_envelope`](Self::seal_as_envelope) when the result is going straight into
      * `FfiMeshNode::compose_local` — this method is the lower-level primitive underneath it.
@@ -5708,6 +5796,13 @@ public interface FfiMlsGroupHandleInterface {
      * `priority_tag`: 0=Urgent, 1=Elevated, 2=Normal, 3=Low (matches `envelope_pack`'s tags).
      */
     fun `sealAsEnvelope`(`plaintext`: kotlin.ByteArray, `priorityTag`: kotlin.UByte, `ttlHops`: kotlin.UByte, `expiresAt`: kotlin.ULong): kotlin.ByteArray
+    
+    /**
+     * Rotate this member's own leaf (fresh HPKE encryption keypair, forward secrecy) and commit
+     * immediately. Returns the Commit (wire bytes) to send to every other member via
+     * [`process_commit`](Self::process_commit).
+     */
+    fun `selfUpdate`(): FfiSelfUpdateOutput
     
     /**
      * Snapshot this group's entire persisted state to an AEAD-sealed file. See `groups.rs`'s
@@ -5900,6 +5995,27 @@ open class FfiMlsGroupHandle: Disposable, AutoCloseable, FfiMlsGroupHandleInterf
 
     
     /**
+     * Remove a member, identified by their app identity's fingerprint
+     * (`FfiIdentity::fingerprintHex`, same hex-string convention as
+     * [`load_group_from_disk`](FfiMlsMember::load_group_from_disk)'s `group_id_hex`), and
+     * commit immediately. Returns the Commit (wire bytes) to send to the *other* remaining
+     * members — **not** the removed member — via [`process_commit`](Self::process_commit),
+     * mirroring the existing add-member Commit distribution pattern.
+     */
+    @Throws(FfiException::class)override fun `removeMember`(`targetIdentityFingerprintHex`: kotlin.String): FfiRemoveMemberOutput {
+            return FfiConverterTypeFfiRemoveMemberOutput.lift(
+    callWithPointer {
+    uniffiRustCallWithError(FfiException) { _status ->
+    UniffiLib.INSTANCE.uniffi_mesh_core_fn_method_ffimlsgrouphandle_remove_member(
+        it, FfiConverterString.lower(`targetIdentityFingerprintHex`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
      * Seal an application message for the current group. Returns wire bytes. Prefer
      * [`seal_as_envelope`](Self::seal_as_envelope) when the result is going straight into
      * `FfiMeshNode::compose_local` — this method is the lower-level primitive underneath it.
@@ -5930,6 +6046,24 @@ open class FfiMlsGroupHandle: Disposable, AutoCloseable, FfiMlsGroupHandleInterf
     uniffiRustCallWithError(FfiException) { _status ->
     UniffiLib.INSTANCE.uniffi_mesh_core_fn_method_ffimlsgrouphandle_seal_as_envelope(
         it, FfiConverterByteArray.lower(`plaintext`),FfiConverterUByte.lower(`priorityTag`),FfiConverterUByte.lower(`ttlHops`),FfiConverterULong.lower(`expiresAt`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Rotate this member's own leaf (fresh HPKE encryption keypair, forward secrecy) and commit
+     * immediately. Returns the Commit (wire bytes) to send to every other member via
+     * [`process_commit`](Self::process_commit).
+     */
+    @Throws(FfiException::class)override fun `selfUpdate`(): FfiSelfUpdateOutput {
+            return FfiConverterTypeFfiSelfUpdateOutput.lift(
+    callWithPointer {
+    uniffiRustCallWithError(FfiException) { _status ->
+    UniffiLib.INSTANCE.uniffi_mesh_core_fn_method_ffimlsgrouphandle_self_update(
+        it, _status)
 }
     }
     )
@@ -6365,6 +6499,342 @@ public object FfiConverterTypeFfiMlsMember: FfiConverter<FfiMlsMember, Pointer> 
     override fun allocationSize(value: FfiMlsMember) = 8UL
 
     override fun write(value: FfiMlsMember, buf: ByteBuffer) {
+        // The Rust code always expects pointers written as 8 bytes,
+        // and will fail to compile if they don't fit.
+        buf.putLong(Pointer.nativeValue(lower(value)))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a Pointer/Arc<T>
+// to the live Rust struct on the other side of the FFI.
+//
+// Each instance implements core operations for working with the Rust `Arc<T>` and the
+// Kotlin Pointer to work with the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque pointer to the underlying Rust struct.
+//     Method calls need to read this pointer from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its pointer should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the pointer, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the pointer, but is interrupted
+//      before it can pass the pointer over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read pointer value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
+ * One node's onion-forwarding coordinator: an [`OnionRouter`] plus the native transport it
+ * forwards through. See this module's own doc comment for why this is a distinct type from
+ * [`crate::ffi_node::FfiMeshNode`] rather than a field on it.
+ */
+public interface FfiOnionRouterInterface {
+    
+    /**
+     * Forget `peer_handle`'s address mapping (e.g. the radio link to it dropped).
+     */
+    fun `forgetPeer`(`peerHandle`: kotlin.ULong)
+    
+    /**
+     * This node's own onion address (its existing X25519 agreement public key) — hand this to
+     * whoever is building a route that should include this node as a hop (e.g. via
+     * [`crate::ffi::onion_select_route`]).
+     */
+    fun `myAddress`(): kotlin.ByteArray
+    
+    /**
+     * Hand one inbound onion `packet` to this node. If this node is the final hop, returns the
+     * recovered payload. Otherwise, peels one layer and sends the result onward via the
+     * transport automatically — the caller never sees the intermediate packet bytes or has to
+     * call `transport.send` itself, mirroring [`crate::ffi_node::FfiMeshNode::on_frame`]'s own
+     * "the native layer only moves bytes in, everything else happens in Rust" pattern.
+     */
+    fun `onPacket`(`packet`: kotlin.ByteArray): FfiOnionOutcome
+    
+    /**
+     * Record that `address` (a relay's 32-byte X25519 agreement public key) is, right now,
+     * reachable via `peer_handle`. Must be called before a packet addressed to that relay can
+     * actually be forwarded — see [`OnionRouter`]'s own doc comment for why this crate does not
+     * maintain this mapping on its own.
+     */
+    fun `registerPeer`(`peerHandle`: kotlin.ULong, `address`: kotlin.ByteArray)
+    
+    companion object
+}
+
+/**
+ * One node's onion-forwarding coordinator: an [`OnionRouter`] plus the native transport it
+ * forwards through. See this module's own doc comment for why this is a distinct type from
+ * [`crate::ffi_node::FfiMeshNode`] rather than a field on it.
+ */
+open class FfiOnionRouter: Disposable, AutoCloseable, FfiOnionRouterInterface {
+
+    constructor(pointer: Pointer) {
+        this.pointer = pointer
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(pointer))
+    }
+
+    /**
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noPointer: NoPointer) {
+        this.pointer = null
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(pointer))
+    }
+    constructor(`identity`: FfiIdentity, `transport`: FfiMeshTransport) :
+        this(
+    uniffiRustCall() { _status ->
+    UniffiLib.INSTANCE.uniffi_mesh_core_fn_constructor_ffionionrouter_new(
+        FfiConverterTypeFfiIdentity.lower(`identity`),FfiConverterTypeFfiMeshTransport.lower(`transport`),_status)
+}
+    )
+
+    protected val pointer: Pointer?
+    protected val cleanable: UniffiCleaner.Cleanable
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithPointer(block: (ptr: Pointer) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the pointer being freed concurrently.
+        try {
+            return block(this.uniffiClonePointer())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val pointer: Pointer?) : Runnable {
+        override fun run() {
+            pointer?.let { ptr ->
+                uniffiRustCall { status ->
+                    UniffiLib.INSTANCE.uniffi_mesh_core_fn_free_ffionionrouter(ptr, status)
+                }
+            }
+        }
+    }
+
+    fun uniffiClonePointer(): Pointer {
+        return uniffiRustCall() { status ->
+            UniffiLib.INSTANCE.uniffi_mesh_core_fn_clone_ffionionrouter(pointer!!, status)
+        }
+    }
+
+    
+    /**
+     * Forget `peer_handle`'s address mapping (e.g. the radio link to it dropped).
+     */override fun `forgetPeer`(`peerHandle`: kotlin.ULong)
+        = 
+    callWithPointer {
+    uniffiRustCall() { _status ->
+    UniffiLib.INSTANCE.uniffi_mesh_core_fn_method_ffionionrouter_forget_peer(
+        it, FfiConverterULong.lower(`peerHandle`),_status)
+}
+    }
+    
+    
+
+    
+    /**
+     * This node's own onion address (its existing X25519 agreement public key) — hand this to
+     * whoever is building a route that should include this node as a hop (e.g. via
+     * [`crate::ffi::onion_select_route`]).
+     */override fun `myAddress`(): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithPointer {
+    uniffiRustCall() { _status ->
+    UniffiLib.INSTANCE.uniffi_mesh_core_fn_method_ffionionrouter_my_address(
+        it, _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Hand one inbound onion `packet` to this node. If this node is the final hop, returns the
+     * recovered payload. Otherwise, peels one layer and sends the result onward via the
+     * transport automatically — the caller never sees the intermediate packet bytes or has to
+     * call `transport.send` itself, mirroring [`crate::ffi_node::FfiMeshNode::on_frame`]'s own
+     * "the native layer only moves bytes in, everything else happens in Rust" pattern.
+     */
+    @Throws(FfiException::class)override fun `onPacket`(`packet`: kotlin.ByteArray): FfiOnionOutcome {
+            return FfiConverterTypeFfiOnionOutcome.lift(
+    callWithPointer {
+    uniffiRustCallWithError(FfiException) { _status ->
+    UniffiLib.INSTANCE.uniffi_mesh_core_fn_method_ffionionrouter_on_packet(
+        it, FfiConverterByteArray.lower(`packet`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Record that `address` (a relay's 32-byte X25519 agreement public key) is, right now,
+     * reachable via `peer_handle`. Must be called before a packet addressed to that relay can
+     * actually be forwarded — see [`OnionRouter`]'s own doc comment for why this crate does not
+     * maintain this mapping on its own.
+     */
+    @Throws(FfiException::class)override fun `registerPeer`(`peerHandle`: kotlin.ULong, `address`: kotlin.ByteArray)
+        = 
+    callWithPointer {
+    uniffiRustCallWithError(FfiException) { _status ->
+    UniffiLib.INSTANCE.uniffi_mesh_core_fn_method_ffionionrouter_register_peer(
+        it, FfiConverterULong.lower(`peerHandle`),FfiConverterByteArray.lower(`address`),_status)
+}
+    }
+    
+    
+
+    
+
+    
+    
+    companion object
+    
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFfiOnionRouter: FfiConverter<FfiOnionRouter, Pointer> {
+
+    override fun lower(value: FfiOnionRouter): Pointer {
+        return value.uniffiClonePointer()
+    }
+
+    override fun lift(value: Pointer): FfiOnionRouter {
+        return FfiOnionRouter(value)
+    }
+
+    override fun read(buf: ByteBuffer): FfiOnionRouter {
+        // The Rust code always writes pointers as 8 bytes, and will
+        // fail to compile if they don't fit.
+        return lift(Pointer(buf.getLong()))
+    }
+
+    override fun allocationSize(value: FfiOnionRouter) = 8UL
+
+    override fun write(value: FfiOnionRouter, buf: ByteBuffer) {
         // The Rust code always expects pointers written as 8 bytes,
         // and will fail to compile if they don't fit.
         buf.putLong(Pointer.nativeValue(lower(value)))
@@ -7542,6 +8012,43 @@ public object FfiConverterTypeFfiParsedEnvelope: FfiConverterRustBuffer<FfiParse
 
 
 
+data class FfiRemoveMemberOutput (
+    var `commitBytes`: kotlin.ByteArray, 
+    /**
+     * Almost always empty — see `groups::MlsGroupHandle::remove_member`'s doc for when it
+     * isn't. Empty (rather than `Option`) because UniFFI records don't need an extra
+     * `Option<Vec<u8>>` here; callers can check `is_empty()`.
+     */
+    var `welcomeBytes`: kotlin.ByteArray
+) {
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFfiRemoveMemberOutput: FfiConverterRustBuffer<FfiRemoveMemberOutput> {
+    override fun read(buf: ByteBuffer): FfiRemoveMemberOutput {
+        return FfiRemoveMemberOutput(
+            FfiConverterByteArray.read(buf),
+            FfiConverterByteArray.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: FfiRemoveMemberOutput) = (
+            FfiConverterByteArray.allocationSize(value.`commitBytes`) +
+            FfiConverterByteArray.allocationSize(value.`welcomeBytes`)
+    )
+
+    override fun write(value: FfiRemoveMemberOutput, buf: ByteBuffer) {
+            FfiConverterByteArray.write(value.`commitBytes`, buf)
+            FfiConverterByteArray.write(value.`welcomeBytes`, buf)
+    }
+}
+
+
+
 data class FfiSealed (
     var `header`: FfiHeader, 
     var `ciphertext`: kotlin.ByteArray
@@ -7569,6 +8076,34 @@ public object FfiConverterTypeFfiSealed: FfiConverterRustBuffer<FfiSealed> {
     override fun write(value: FfiSealed, buf: ByteBuffer) {
             FfiConverterTypeFfiHeader.write(value.`header`, buf)
             FfiConverterByteArray.write(value.`ciphertext`, buf)
+    }
+}
+
+
+
+data class FfiSelfUpdateOutput (
+    var `commitBytes`: kotlin.ByteArray
+) {
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFfiSelfUpdateOutput: FfiConverterRustBuffer<FfiSelfUpdateOutput> {
+    override fun read(buf: ByteBuffer): FfiSelfUpdateOutput {
+        return FfiSelfUpdateOutput(
+            FfiConverterByteArray.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: FfiSelfUpdateOutput) = (
+            FfiConverterByteArray.allocationSize(value.`commitBytes`)
+    )
+
+    override fun write(value: FfiSelfUpdateOutput, buf: ByteBuffer) {
+            FfiConverterByteArray.write(value.`commitBytes`, buf)
     }
 }
 
@@ -7699,6 +8234,89 @@ public object FfiConverterTypeFfiError : FfiConverterRustBuffer<FfiException> {
     }
 
 }
+
+
+
+/**
+ * What happened to one inbound onion packet, crossing the FFI boundary. Unlike
+ * [`crate::ffi::FfiOnionPeel`] (which only peels and hands the result back to the caller),
+ * [`FfiOnionRouter::on_packet`] has already acted on a `Forwarded` result by the time it
+ * returns — the native layer doesn't need to do anything further with `to_peer_handle`, it's
+ * reported only for logging/introspection.
+ */
+sealed class FfiOnionOutcome {
+    
+    /**
+     * This node was the packet's final hop: here is the recovered payload.
+     */
+    data class Delivered(
+        val `payload`: kotlin.ByteArray) : FfiOnionOutcome() {
+        companion object
+    }
+    
+    /**
+     * This node forwarded the peeled packet onward via the transport already.
+     */
+    data class Forwarded(
+        val `toPeerHandle`: kotlin.ULong) : FfiOnionOutcome() {
+        companion object
+    }
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFfiOnionOutcome : FfiConverterRustBuffer<FfiOnionOutcome>{
+    override fun read(buf: ByteBuffer): FfiOnionOutcome {
+        return when(buf.getInt()) {
+            1 -> FfiOnionOutcome.Delivered(
+                FfiConverterByteArray.read(buf),
+                )
+            2 -> FfiOnionOutcome.Forwarded(
+                FfiConverterULong.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: FfiOnionOutcome) = when(value) {
+        is FfiOnionOutcome.Delivered -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterByteArray.allocationSize(value.`payload`)
+            )
+        }
+        is FfiOnionOutcome.Forwarded -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterULong.allocationSize(value.`toPeerHandle`)
+            )
+        }
+    }
+
+    override fun write(value: FfiOnionOutcome, buf: ByteBuffer) {
+        when(value) {
+            is FfiOnionOutcome.Delivered -> {
+                buf.putInt(1)
+                FfiConverterByteArray.write(value.`payload`, buf)
+                Unit
+            }
+            is FfiOnionOutcome.Forwarded -> {
+                buf.putInt(2)
+                FfiConverterULong.write(value.`toPeerHandle`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
 
 
 
@@ -8168,6 +8786,25 @@ public object FfiConverterSequenceTypeFfiTransportEvent: FfiConverterRustBuffer<
     uniffiRustCallWithError(FfiException) { _status ->
     UniffiLib.INSTANCE.uniffi_mesh_core_fn_func_onion_peel_layer(
         FfiConverterTypeFfiIdentity.lower(`myIdentity`),FfiConverterByteArray.lower(`packet`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * Choose, in order, which relays an onion packet should route through. Mechanical wrapper over
+         * [`crate::crypto::onion::select_route`] — see that function's own doc comment for exactly what
+         * it does and does not do (no latency/reliability-aware selection, no relay-capability filtering
+         * beyond "has a 32-byte agreement key," no randomization). `candidates` and `destination` are
+         * each a relay's 32-byte X25519 agreement public key (see [`FfiIdentity::agreement_key_bytes`]).
+         * Returns exactly `hop_count` addresses, `destination` last, ready to pass to
+         * [`onion_build_packet`] once `hop_count == `[`onion_hop_count`].
+         */
+    @Throws(FfiException::class) fun `onionSelectRoute`(`candidates`: List<kotlin.ByteArray>, `destination`: kotlin.ByteArray, `hopCount`: kotlin.UInt): List<kotlin.ByteArray> {
+            return FfiConverterSequenceByteArray.lift(
+    uniffiRustCallWithError(FfiException) { _status ->
+    UniffiLib.INSTANCE.uniffi_mesh_core_fn_func_onion_select_route(
+        FfiConverterSequenceByteArray.lower(`candidates`),FfiConverterByteArray.lower(`destination`),FfiConverterUInt.lower(`hopCount`),_status)
 }
     )
     }

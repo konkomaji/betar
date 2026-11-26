@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,9 +28,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.betar.comm.MeshApplication
 import app.betar.comm.R
 import app.betar.comm.ui.theme.BetarColors
 import kotlinx.coroutines.Job
@@ -70,6 +74,8 @@ fun PrivacyScreen(modifier: Modifier = Modifier) {
                 .padding(16.dp),
             color = MaterialTheme.colorScheme.onPrimaryContainer,
         )
+        Spacer(Modifier.size(16.dp))
+        OnionRelayToggle()
         Spacer(Modifier.size(16.dp))
         Text(stringResource(R.string.you_privacy_decoy_title), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.you_privacy_decoy_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -148,5 +154,34 @@ fun PrivacyScreen(modifier: Modifier = Modifier) {
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
         }
+    }
+}
+
+/** Opt-in switch for the onion-routing relay role. See [app.betar.comm.onion.OnionService]'s
+ *  class doc for what turning this on shares and what it does and doesn't protect. */
+@Composable
+private fun OnionRelayToggle() {
+    val app = LocalContext.current.applicationContext as MeshApplication
+    val onion = app.onionService
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.you_privacy_onion_title),
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.weight(1f),
+            )
+            Switch(checked = onion.relayEnabled, onCheckedChange = { onion.updateRelayEnabled(it) })
+        }
+        Text(
+            stringResource(R.string.you_privacy_onion_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            stringResource(R.string.you_privacy_onion_relays, onion.knownRelayCount),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }

@@ -95,6 +95,27 @@
     <string name="group_apply_commit_label">Commit (from someone else adding a member)</string>
     <string name="group_apply_commit_button">Apply</string>
     <string name="group_apply_commit_failed">Commit didn\'t apply -- wrong group or stale epoch</string>
+    <string name="group_apply_commit_applied">Commit applied</string>
+    <string name="you_privacy_onion_title">Help hide where posts come from</string>
+    <string name="you_privacy_onion_body">Lets nearby Betar users pass layered-encrypted traffic through your phone, so it\'s harder to tell which phone a post really started from. To do this your phone shares its long-term network key with nearby phones, which makes it easier to recognize if someone sees that key again somewhere else. Off by default. This feature is still experimental and has not been tested across real devices yet.</string>
+    <string name="you_privacy_onion_relays">Relays nearby right now: %1$d</string>
+    <string name="group_members_only_reminder">Only members of this group can read it</string>
+    <string name="group_manage_show">Manage group</string>
+    <string name="group_manage_hide">Hide group tools</string>
+    <string name="group_remove_member_label">Member\'s fingerprint to remove</string>
+    <string name="group_remove_member_button">Remove member</string>
+    <string name="group_remove_member_failed">Couldn\'t remove -- check the fingerprint is a current member, not you</string>
+    <string name="group_remove_member_commit_label">Commit -- share with every remaining member, not the removed one:</string>
+    <string name="group_self_update_button">Rotate my group keys</string>
+    <string name="group_self_update_failed">Key rotation failed</string>
+    <string name="group_self_update_commit_label">Commit -- share with every other member:</string>
+    <string name="group_copy_commit">Copy commit</string>
+    <string name="group_leave_button">Delete group from this device</string>
+    <string name="group_leave_confirm_title">Delete this group from this device?</string>
+    <string name="group_leave_confirm_body">This deletes your copy of the group and its messages here. Other members will still list you as a member until one of them removes you.</string>
+    <string name="group_leave_confirm_yes">Delete</string>
+    <string name="group_leave_confirm_no">Cancel</string>
+    <string name="group_lost_access_banner">New messages in this group can\'t be read. Either you\'re missing a commit from another member (ask for it and apply it below), or you were removed from the group.</string>
 
 
     <!-- Shared action labels -->
