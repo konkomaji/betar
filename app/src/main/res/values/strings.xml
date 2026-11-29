@@ -19,7 +19,7 @@
     <string name="onboarding_nickname_privacy_note">No phone number. No email. Nothing to sign in to.</string>
     <string name="onboarding_nickname_start_button">Start using Betar</string>
     <string name="onboarding_nickname_skip">Skip this</string>
-    <string name="onboarding_permissions_title">Three things to allow</string>
+    <string name="onboarding_permissions_title">What to allow</string>
     <string name="onboarding_permission_nearby_title">Nearby devices</string>
     <string name="onboarding_permission_nearby_body">So your phone can see other phones and hand messages to them.</string>
     <string name="onboarding_permission_location_title">Location while using</string>

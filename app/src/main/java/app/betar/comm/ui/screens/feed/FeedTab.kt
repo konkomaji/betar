@@ -25,9 +25,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -108,6 +110,29 @@ private sealed class FeedRoute {
     data class Detail(val postId: String) : FeedRoute()
 }
 
+/** rememberSaveable can only put Bundle-compatible values into saved state. A plain sealed
+ *  class isn't one, and the first composition of the Feed tab crashed with
+ *  IllegalArgumentException on every launch after onboarding (found on-device 2026-11-29).
+ *  This stores the route as a String instead. */
+private val FeedRouteSaver = Saver<MutableState<FeedRoute>, String>(
+    save = { state ->
+        when (val r = state.value) {
+            FeedRoute.List -> "list"
+            FeedRoute.NewPost -> "new"
+            is FeedRoute.Detail -> "detail:${r.postId}"
+        }
+    },
+    restore = { s ->
+        mutableStateOf(
+            when {
+                s == "new" -> FeedRoute.NewPost
+                s.startsWith("detail:") -> FeedRoute.Detail(s.removePrefix("detail:"))
+                else -> FeedRoute.List
+            },
+        )
+    },
+)
+
 private fun roomLabel(precision: Int): String = when (precision) {
     RoomPrecision.BLOCK -> "#block"
     RoomPrecision.CITY -> "#city"
@@ -121,7 +146,7 @@ private fun roomLabel(precision: Int): String = when (precision) {
  */
 @Composable
 fun FeedTab(feedMessenger: FeedMessenger, notesMessenger: NotesMessenger, relayBridge: RelayBridge, ratingsMessenger: RatingsMessenger) {
-    var route by rememberSaveable { mutableStateOf<FeedRoute>(FeedRoute.List) }
+    var route by rememberSaveable(saver = FeedRouteSaver) { mutableStateOf<FeedRoute>(FeedRoute.List) }
     var activeRoom by rememberSaveable { mutableStateOf(RoomPrecision.BLOCK) }
 
     LaunchedEffect(Unit) {

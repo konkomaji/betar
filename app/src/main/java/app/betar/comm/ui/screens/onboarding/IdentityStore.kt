@@ -30,8 +30,12 @@ object IdentityStore {
     private const val PREFS = "betar_identity"
     private const val KEY_USERNAME = "username"
 
-    private val adjectives = listOf("Swift", "Calm", "Steady", "Bright", "Quiet", "Kind", "Ready", "Warm")
-    private val nouns = listOf("River", "Hill", "Star", "Field", "Harbour", "Grove", "Bridge", "Lantern")
+    // Every word is exactly 4 letters so a generated name is always 8 characters, inside
+    // [isValidUsername]'s 3..8 limit. The old lists ("Swift", "Harbour", plus two digits) made
+    // names of 9 to 13 characters, which failed validation and left onboarding's Continue
+    // button disabled until the user edited the name (found on-device 2026-11-29).
+    private val adjectives = listOf("Calm", "Kind", "Warm", "Bold", "Keen", "Wise", "Fair", "Glad")
+    private val nouns = listOf("Hill", "Star", "Lake", "Fern", "Pine", "Reed", "Wren", "Dawn")
 
     /** First 6 hex characters of the real identity fingerprint, uppercased. Permanent on this
      *  device for as long as the identity itself persists; wiped and regenerated only by panic
@@ -47,8 +51,9 @@ object IdentityStore {
 
     fun loadOrGenerate(context: Context): String {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        prefs.getString(KEY_USERNAME, null)?.let { return it }
-        val generated = "${adjectives.random()}${nouns.random()}${kotlin.random.Random.nextInt(10, 99)}"
+        // A name saved by the old generator can be invalid; replace it rather than keep it.
+        prefs.getString(KEY_USERNAME, null)?.takeIf { isValidUsername(it) }?.let { return it }
+        val generated = "${adjectives.random()}${nouns.random()}"
         prefs.edit().putString(KEY_USERNAME, generated).apply()
         return generated
     }

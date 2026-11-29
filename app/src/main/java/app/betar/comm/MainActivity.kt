@@ -4,7 +4,16 @@ import android.Manifest
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.Modifier
 import app.betar.comm.ui.BetarApp
 import app.betar.comm.ui.theme.AppearancePrefs
 import app.betar.comm.ui.theme.BetarTheme
@@ -20,11 +29,32 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val mode = AppearancePrefs.themeMode
+            val dark = mode == ThemeMode.Dark
+            // targetSdk 35 forces edge-to-edge on Android 15+, so the app draws under the status
+            // and navigation bars whether it asks to or not. Found on a Pixel 6a (2026-11-29):
+            // onboarding's bottom button sat under the 3-button nav bar and couldn't be tapped,
+            // and the status-bar icons stayed white on the light background. The bar icon colour
+            // follows the app's own theme choice, not the system dark-mode setting.
+            DisposableEffect(dark) {
+                val transparent = android.graphics.Color.TRANSPARENT
+                val style = if (dark) SystemBarStyle.dark(transparent)
+                else SystemBarStyle.light(transparent, transparent)
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                onDispose {}
+            }
             BetarTheme(
-                darkTheme = mode == ThemeMode.Dark,
+                darkTheme = dark,
                 highContrast = AppearancePrefs.sunlightMode,
             ) {
-                BetarApp()
+                // Paint the theme background behind the bars too (otherwise the XML window
+                // background, Material's default lavender, shows), then keep content inside
+                // the safe area. safeDrawingPadding consumes the insets, so nested Scaffolds
+                // don't pad a second time.
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    Box(Modifier.safeDrawingPadding()) {
+                        BetarApp()
+                    }
+                }
             }
         }
     }
