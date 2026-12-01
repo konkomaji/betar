@@ -11,7 +11,31 @@ in the Project Mesh repo for the full dated, narrative build log this file summa
 
 ## [Unreleased]
 
-Nothing pending, the section below (`0.2.0-prebeta`) is the tip of `main` as of this writing.
+Work after `0.2.0-prebeta`, not yet tagged or pushed. Work paused 2026-12-02 for a new pivot.
+
+### Added
+- MLS group management: remove a member, refresh your own keys (self-update), leave a group
+  (local only), a Manage-group panel, and a "you may have lost access" banner (2026-11-27).
+- Onion-routing fallback wired into the app: `OnionService`, relay opt-in (off by default).
+  Nothing sends through it yet (2026-11-27).
+- Onboarding now asks for location and the microphone, which it already listed (2026-12-02).
+- Permissions document lists the microphone (en, bn).
+
+### Fixed (found on real phones, 2026-11-29 and 2026-12-02)
+- Crash on every launch after onboarding (`rememberSaveable` in FeedRoute).
+- Content drawn under the status and navigation bars; wrong status-bar icon colour.
+- Generated display names longer than 8 characters, which disabled the Continue button.
+- Onboarding restarted from the first screen after an app kill or a language change.
+- Identity screen buttons pushed off-screen at large font sizes; the screen now scrolls.
+- "Picked for you" shown for an empty name; Skip saved an empty name instead of the picked one.
+- `RECORD_AUDIO` and `ACCESS_COARSE_LOCATION` were not declared.
+- Feed "Use my location" never prompted on Android 12+ (it asked for precise location alone).
+- Native library RELRO segment now 16 KB-aligned for Android 15+ 16 KB-page devices.
+
+### Known issues
+- With only "Approximate" location granted, "Use my location" returns nothing. A fix is
+  committed but has not been compiled or tested.
+- Voice notes: the record gesture exists, the recording backend does not.
 
 ## [0.2.0-prebeta] - 2026-11-01
 
