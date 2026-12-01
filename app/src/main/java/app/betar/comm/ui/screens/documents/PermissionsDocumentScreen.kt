@@ -27,6 +27,7 @@ fun PermissionsDocumentScreen() {
             DocumentSection(null, stringResource(R.string.doc_permissions_bluetooth)),
             DocumentSection(null, stringResource(R.string.doc_permissions_wifi_direct)),
             DocumentSection(null, stringResource(R.string.doc_permissions_location)),
+            DocumentSection(null, stringResource(R.string.doc_permissions_microphone)),
             DocumentSection(null, stringResource(R.string.doc_permissions_notifications)),
             DocumentSection(null, stringResource(R.string.doc_permissions_battery)),
             DocumentSection(

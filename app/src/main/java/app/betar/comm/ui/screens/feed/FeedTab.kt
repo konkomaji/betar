@@ -342,9 +342,12 @@ private fun NewPostScreen(defaultRoom: Int, onPost: (String, Int, ByteArray?) ->
         }
     }
 
+    // Android 12+ ignores a request for ACCESS_FINE_LOCATION on its own: FINE and COARSE must be
+    // asked for together, and the user may grant only approximate (COARSE). Either one is enough
+    // for a room geohash, and LocationHelper accepts either.
     val locationPermissionLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
-        androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
-    ) { granted -> if (granted) locate() }
+        androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions(),
+    ) { result -> if (result.values.any { it }) locate() }
 
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("New post", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -367,8 +370,8 @@ private fun NewPostScreen(defaultRoom: Int, onPost: (String, Int, ByteArray?) ->
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 onClick = {
-                    val granted = androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED
-                    if (granted) locate() else locationPermissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                    if (app.betar.comm.hasAnyLocationPermission(context)) locate()
+                    else locationPermissionLauncher.launch(app.betar.comm.locationPermissions)
                 },
                 enabled = !locating,
             ) { Text(if (locating) "Locating..." else "Use my location") }

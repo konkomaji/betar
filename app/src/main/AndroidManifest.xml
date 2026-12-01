@@ -29,6 +29,10 @@
          maxSdkVersion would make the capped one above redundant without actually removing it, so
          it's merged into this single uncapped line instead of coexisting with it. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Added 2026-12-02. Android 12+ ignores a runtime request for ACCESS_FINE_LOCATION unless
+         ACCESS_COARSE_LOCATION is requested with it, and the user may grant only this one
+         ("approximate"). That is enough for the Feed's room geohash. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <!-- Current Bluetooth permission model, API 31+ (Android 12+) -->
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
@@ -64,6 +68,13 @@
          when that screen opens, not bundled into the onboarding permission set, since it's a
          single-use camera-only need, not part of the mesh's own always-on permission surface. -->
     <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Voice notes. Added 2026-12-02: onboarding promised the microphone, but the permission
+         was never declared, so it could not be granted. Asked for in onboarding's permission
+         dialog; denying it never blocks the mesh. The MediaRecorder capture backend itself is
+         still not wired (DirectConversationScreen.kt). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="true" />
     <uses-feature android:name="android.hardware.wifi.direct" android:required="true" />

@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.betar.comm.R
+import app.betar.comm.optionalOnboardingPermissions
 import app.betar.comm.requiredMeshPermissions
 import app.betar.comm.ui.theme.BetarPolygonShapes
 
@@ -90,7 +91,7 @@ fun PermissionsExplainerScreen(onDone: () -> Unit) {
         }
 
         Button(
-            onClick = { permissionLauncher.launch(requiredMeshPermissions()) },
+            onClick = { permissionLauncher.launch((requiredMeshPermissions().toSet() + optionalOnboardingPermissions()).toTypedArray()) },
             modifier = Modifier.fillMaxWidth().height(56.dp).padding(top = 14.dp),
         ) { Text(stringResource(R.string.onboarding_permissions_allow_button)) }
     }

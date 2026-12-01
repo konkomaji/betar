@@ -92,3 +92,24 @@ internal fun requiredMeshPermissions(): Array<String> {
     }
     return (bluetooth.toSet() + wifiDirect.toSet() + notifications.toSet()).toTypedArray()
 }
+
+/** Both location permissions, always requested as a pair: Android 12+ ignores a request for
+ *  ACCESS_FINE_LOCATION alone, and the user may grant only the approximate one. */
+internal val locationPermissions = arrayOf(
+    Manifest.permission.ACCESS_FINE_LOCATION,
+    Manifest.permission.ACCESS_COARSE_LOCATION,
+)
+
+internal fun hasAnyLocationPermission(context: android.content.Context): Boolean =
+    locationPermissions.any {
+        androidx.core.content.ContextCompat.checkSelfPermission(context, it) == android.content.pm.PackageManager.PERMISSION_GRANTED
+    }
+
+/** Permissions the onboarding screen lists but the mesh itself does not need: location (to tag
+ *  a post to a room, or share it once in a chat) and the microphone (voice notes). Asked for in
+ *  the same onboarding dialog as [requiredMeshPermissions], since the screen promises them, but
+ *  every feature that uses one also checks again at the point of use. Denying them never blocks
+ *  the mesh. Before 2026-12-02 onboarding listed both and requested neither, and RECORD_AUDIO was
+ *  not in the manifest at all (found on-device 2026-11-29). */
+internal fun optionalOnboardingPermissions(): Array<String> =
+    locationPermissions + Manifest.permission.RECORD_AUDIO

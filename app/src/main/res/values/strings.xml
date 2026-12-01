@@ -143,7 +143,7 @@
     <string name="doc_privacy_nearby_title">What nearby phones can and cannot see</string>
     <string name="doc_privacy_nearby_body">A nearby phone can see that your device is present and can pass along messages addressed through it, the same way any phone in the mesh does. It cannot read a message that is not addressed to it: only the person you are writing to can read it.</string>
     <string name="doc_privacy_permissions_title">Permissions, and why</string>
-    <string name="doc_privacy_permissions_body">Betar asks for Bluetooth and Wi-Fi Direct permissions to find and talk to nearby phones, and location permission only where the operating system requires it for that same nearby discovery, not to track where you are. It does not ask for internet access, contacts, or anything unrelated to passing messages between nearby devices.</string>
+    <string name="doc_privacy_permissions_body">Betar asks for Bluetooth and Wi-Fi Direct permissions to find and talk to nearby phones. It asks for location to tag a post to a nearby room or share your place once in a chat, and on some Android versions because the system requires it for nearby discovery. It is never used to track you. It asks for the microphone only for voice notes. You can deny location and the microphone, and the mesh still works. It never asks for your contacts.</string>
     <string name="doc_privacy_children_title">Children</string>
     <string name="doc_privacy_children_body">Betar does not collect personal information from anyone, including children, because it does not collect personal information at all.</string>
     <string name="doc_privacy_verify_title">How to check this yourself</string>
@@ -165,10 +165,11 @@
     <string name="doc_safety_no_review_body">The cryptography and protocol design follow established, published approaches, but the implementation has not yet had an independent audit. Treat it as you would any early-stage software handling sensitive communication: useful, actively developed, not yet independently verified.</string>
 
     <string name="doc_permissions_title">Permissions explained</string>
-    <string name="doc_permissions_summary">Every permission Betar asks for exists to find and talk to nearby phones. Nothing else.</string>
+    <string name="doc_permissions_summary">Most permissions Betar asks for exist to find and talk to nearby phones. Location and the microphone are optional and only used when you choose a feature that needs them.</string>
     <string name="doc_permissions_bluetooth">Bluetooth: to find and connect to nearby phones directly.</string>
     <string name="doc_permissions_wifi_direct">Wi-Fi Direct: a second, independent way to find and connect to nearby phones, used alongside Bluetooth.</string>
-    <string name="doc_permissions_location">Location: required by the operating system for nearby-device discovery on some Android versions, not used to track where you are.</string>
+    <string name="doc_permissions_location">Location: to tag a post to a nearby room, or share your place once in a chat, only when you tap it. Some Android versions also require it for nearby-device discovery. Never used to track where you are. Optional.</string>
+    <string name="doc_permissions_microphone">Microphone: only to record a voice note when you hold the record button. Optional.</string>
     <string name="doc_permissions_notifications">Notifications: to show that mesh relay is running in the background.</string>
     <string name="doc_permissions_battery">Battery optimization exemption: so relay keeps working while the app is backgrounded. Optional.</string>
 

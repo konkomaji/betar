@@ -34,31 +34,44 @@ object LocationHelper {
      *  error worth crashing over, same honest-degradation pattern every other optional-hardware
      *  path in this codebase already follows (e.g. `WifiDirectTransportDriver.kt`). */
     suspend fun getOneShotLocation(context: Context): GeoPoint? {
-        if (!hasLocationPermission(context)) return null
+        val fine = isGranted(context, android.Manifest.permission.ACCESS_FINE_LOCATION)
+        val coarse = isGranted(context, android.Manifest.permission.ACCESS_COARSE_LOCATION)
+        if (!fine && !coarse) return null
         val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return null
-        val provider = selectProvider(locationManager) ?: return null
 
-        val location = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            getCurrentLocationModern(locationManager, provider)
-        } else {
-            requestSingleUpdateLegacy(locationManager, provider)
+        // Try each usable provider in turn until one returns a fix. A provider can be enabled
+        // and still return null (GPS indoors, for example), so one failure is not the end.
+        for (provider in candidateProviders(locationManager, fine)) {
+            val location = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                getCurrentLocationModern(locationManager, provider)
+            } else {
+                requestSingleUpdateLegacy(locationManager, provider)
+            }
+            if (location != null) return GeoPoint(latitude = location.latitude, longitude = location.longitude)
         }
-        return location?.let { GeoPoint(latitude = it.latitude, longitude = it.longitude) }
+        return null
     }
 
-    private fun hasLocationPermission(context: Context): Boolean =
-        ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
-            ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    private fun isGranted(context: Context, permission: String): Boolean =
+        ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
 
-    /** Prefers GPS for accuracy, falls back to the network provider, returns null if this
-     *  device/build has neither enabled (common on an emulator with no location set). */
-    private fun selectProvider(locationManager: LocationManager): String? = when {
-        locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) -> LocationManager.GPS_PROVIDER
-        locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
-        else -> null
+    /** GPS first for accuracy, but only with ACCESS_FINE_LOCATION: with only the approximate
+     *  permission (the user picked "Approximate" in the Android 12+ dialog) a GPS request throws
+     *  SecurityException, so this used to return null every time (found on-device 2026-12-02).
+     *  The network provider, and the framework's fused provider on API 31+, both work with
+     *  either permission; the system coarsens the result itself when only COARSE is held. The
+     *  fused provider here is the platform's own, not Play Services'. Empty when the device has
+     *  none of them enabled (common on an emulator with no location set). */
+    private fun candidateProviders(locationManager: LocationManager, fine: Boolean): List<String> {
+        val ordered = buildList {
+            if (fine) add(LocationManager.GPS_PROVIDER)
+            add(LocationManager.NETWORK_PROVIDER)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) add(LocationManager.FUSED_PROVIDER)
+        }
+        return ordered.filter { runCatching { locationManager.isProviderEnabled(it) }.getOrDefault(false) }
     }
 
-    @SuppressLint("MissingPermission") // checked via hasLocationPermission before either read path is called
+    @SuppressLint("MissingPermission") // checked in getOneShotLocation before either read path is called
     private suspend fun getCurrentLocationModern(locationManager: LocationManager, provider: String): Location? =
         suspendCoroutine { continuation ->
             try {
