@@ -127,7 +127,8 @@
     <string name="doc_licenses_title">Open source licenses</string>
     <string name="doc_licenses_summary">Betar is AGPL-3.0: anyone may use, study, change and share it, and must keep a changed version open too.</string>
     <string name="doc_licenses_third_party_title">Third party components</string>
-    <string name="doc_licenses_third_party_body">Jetpack Compose, Material3 and Navigation Compose (Apache-2.0). AndroidX Core and Activity (Apache-2.0). Material Components for Android (Apache-2.0). JNA (Apache-2.0 or LGPL-2.1, dual licensed). MapLibre Native Android SDK (BSD-2-Clause).</string>
+    <string name="doc_licenses_third_party_body">Jetpack Compose, Material3 and Navigation Compose (Apache-2.0). AndroidX Core, Activity and CameraX (Apache-2.0). Material Components for Android and Material icons (Apache-2.0). ZXing (Apache-2.0). OkHttp (Apache-2.0). secp256k1-kmp (Apache-2.0). JNA (Apache-2.0 or LGPL-2.1, dual licensed).</string>
+    <string name="doc_licenses_font_title">Geist font</string>
 
     <string name="doc_about_title">About Betar</string>
     <string name="doc_about_summary">Betar is a censorship-resistant social and chat app: no server to ban an account or remove a post, no SIM required, works over Bluetooth and Wi-Fi Direct first. It is built on Project Mesh, the open protocol and Rust core that makes it work.</string>
