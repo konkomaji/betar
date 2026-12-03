@@ -31,7 +31,6 @@ private const val TAG = "OemBatteryGuidance"
  */
 object OemBatteryGuidance {
     fun isIgnoringBatteryOptimizations(context: Context): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
         val powerManager = context.getSystemService(PowerManager::class.java)
         return powerManager?.isIgnoringBatteryOptimizations(context.packageName) == true
     }

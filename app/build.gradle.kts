@@ -27,18 +27,17 @@ android {
 
     defaultConfig {
         applicationId = "app.betar.comm"
-        // Floor chosen for the "inexpensive Android phones (~2 GB RAM)" target audience in
-        // docs/LOCALIZATION-UX.md, not for API surface reasons.
-        minSdk = 26
+        // Android 12+ (API 31), decided 2026-12-02. The old API 26 floor served the
+        // disaster-era "cheap ~2 GB phones" audience, which the product no longer targets.
+        // API 31 gives the runtime Nearby Devices permissions (BLUETOOTH_SCAN/CONNECT/ADVERTISE)
+        // and Material You dynamic colour without legacy branches.
+        minSdk = 31
         targetSdk = 35 // Android 15
         versionCode = 5
         versionName = "0.2.0-prebeta"
 
-        // Bengali paused, English-only for now (per user decision, not a deletion): restricts
-        // what actually gets packaged into the APK without touching values-bn/strings.xml
-        // itself, so the translation work stays intact in the repo and re-enabling is deleting
-        // this line, not redoing the translation. See docs/LOCALIZATION-UX.md §1 and
-        // docs/PROGRESS.md.
+        // English (US) only, decided 2026-12-03. values-bn/ was deleted. This also keeps
+        // library translations (AndroidX, Material) out of the APK.
         resourceConfigurations += listOf("en")
     }
 
@@ -84,6 +83,10 @@ android {
         // lintVitalAnalyzeRelease check otherwise fails the build before packaging regardless
         // of real code issues.
         disable += "NullSafeMutableLiveData"
+        // UniFFI's generated bindings call java.lang.ref.Cleaner (API 33) only after a runtime
+        // Class.forName check, and fall back to the JNA cleaner below API 33. Lint can't see that
+        // guard, so NewApi is silenced for the generated file only (lint.xml), not app-wide.
+        lintConfig = file("lint.xml")
     }
 
     compileOptions {

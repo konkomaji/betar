@@ -63,15 +63,12 @@ class MainActivity : ComponentActivity() {
 /** Reused by the onboarding permissions-explainer screen so there is exactly one place that
  *  decides which permissions the mesh actually needs. */
 internal fun requiredMeshPermissions(): Array<String> {
-    val bluetooth = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        arrayOf(
-            Manifest.permission.BLUETOOTH_SCAN,
-            Manifest.permission.BLUETOOTH_ADVERTISE,
-            Manifest.permission.BLUETOOTH_CONNECT,
-        )
-    } else {
-        arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
-    }
+    // minSdk is 31, so the runtime Nearby Devices permissions always exist.
+    val bluetooth = arrayOf(
+        Manifest.permission.BLUETOOTH_SCAN,
+        Manifest.permission.BLUETOOTH_ADVERTISE,
+        Manifest.permission.BLUETOOTH_CONNECT,
+    )
     // Wi-Fi Direct discovery (WifiDirectTransportDriver, now driven via MultiTransport/
     // MeshCoordinator) needs its own runtime grant independent of Bluetooth's: the framework
     // requires ACCESS_FINE_LOCATION for P2P service discovery on API 29-32 regardless of
@@ -79,10 +76,10 @@ internal fun requiredMeshPermissions(): Array<String> {
     // NEARBY_WIFI_DEVICES from API 33+. Without this, WifiDirectTransportDriver.start() throws
     // at runtime on a real device even though `bluetooth` above already grants everything BLE
     // needs -- caught by re-reading what the driver actually calls, not assumed from the BLE list.
-    val wifiDirect = when {
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> arrayOf(Manifest.permission.NEARBY_WIFI_DEVICES)
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
-        else -> emptyArray() // already covered by `bluetooth`'s ACCESS_FINE_LOCATION branch above
+    val wifiDirect = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        arrayOf(Manifest.permission.NEARBY_WIFI_DEVICES)
+    } else {
+        arrayOf(Manifest.permission.ACCESS_FINE_LOCATION) // API 31-32
     }
     // The foreground service's persistent notification needs this at runtime on API 33+.
     val notifications = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -106,10 +103,8 @@ internal fun hasAnyLocationPermission(context: android.content.Context): Boolean
     }
 
 /** Permissions the onboarding screen lists but the mesh itself does not need: location (to tag
- *  a post to a room, or share it once in a chat) and the microphone (voice notes). Asked for in
- *  the same onboarding dialog as [requiredMeshPermissions], since the screen promises them, but
- *  every feature that uses one also checks again at the point of use. Denying them never blocks
- *  the mesh. Before 2026-12-02 onboarding listed both and requested neither, and RECORD_AUDIO was
- *  not in the manifest at all (found on-device 2026-11-29). */
-internal fun optionalOnboardingPermissions(): Array<String> =
-    locationPermissions + Manifest.permission.RECORD_AUDIO
+ *  a post to a room, or share it once in a chat). Asked for in the same onboarding dialog as
+ *  [requiredMeshPermissions], since the screen promises it, but every feature that uses it also
+ *  checks again at the point of use. Denying it never blocks the mesh. The microphone was dropped
+ *  2026-12-03 with voice notes (cut for V1). */
+internal fun optionalOnboardingPermissions(): Array<String> = locationPermissions

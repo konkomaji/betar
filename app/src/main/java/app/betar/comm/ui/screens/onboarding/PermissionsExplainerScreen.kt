@@ -41,7 +41,6 @@ fun PermissionsExplainerScreen(onDone: () -> Unit) {
     val rows = listOf(
         PermissionRow(R.string.onboarding_permission_nearby_title, R.string.onboarding_permission_nearby_body, BetarPolygonShapes.hexagon),
         PermissionRow(R.string.onboarding_permission_location_title, R.string.onboarding_permission_location_body, BetarPolygonShapes.clover4),
-        PermissionRow(R.string.onboarding_permission_mic_title, R.string.onboarding_permission_mic_body, BetarPolygonShapes.scallop12),
         PermissionRow(R.string.onboarding_permission_notifications_title, R.string.onboarding_permission_notifications_body, BetarPolygonShapes.cookie9),
     )
 

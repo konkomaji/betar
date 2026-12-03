@@ -50,10 +50,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * DESIGN-BRIEF.md §9 screens 11 (unverified, amber banner), 12 (verified), 13 (voice note
- * recording -- real MediaRecorder audio capture is not wired this pass, the hold/slide gesture
- * and waveform UI are real, the actual recording backend is stubbed, flagged below), and 17
- * (message long-press floating toolbar: resend/copy/delete-for-me).
+ * DESIGN-BRIEF.md §9 screens 11 (unverified, amber banner), 12 (verified) and 17 (message
+ * long-press floating toolbar: resend/copy/delete-for-me). Voice notes (screen 13) were cut
+ * for V1 on 2026-12-03; their UI-only stub is gone.
  */
 @Composable
 fun DirectConversationScreen(fingerprintHex: String, onBack: () -> Unit) {
@@ -63,7 +62,6 @@ fun DirectConversationScreen(fingerprintHex: String, onBack: () -> Unit) {
         ?: return
     val verified = TrustStore.isVerified(fingerprintHex)
     var draft by remember { mutableStateOf("") }
-    var recording by remember { mutableStateOf(false) }
     var locationShareOpen by remember { mutableStateOf(false) }
     var locationSending by remember { mutableStateOf(false) }
     val clipboard = LocalClipboardManager.current
@@ -141,8 +139,6 @@ fun DirectConversationScreen(fingerprintHex: String, onBack: () -> Unit) {
                     }
                 },
             )
-        } else if (recording) {
-            VoiceRecordingBar(onCancel = { recording = false }, onSend = { recording = false })
         } else {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(10.dp),
@@ -161,18 +157,13 @@ fun DirectConversationScreen(fingerprintHex: String, onBack: () -> Unit) {
                     keyboardOptions = KeyboardOptions.Default,
                 )
                 Spacer(Modifier.size(8.dp))
-                if (draft.isBlank()) {
-                    // Voice notes are a first-class input per DESIGN-BRIEF.md §5.2, mic control
-                    // bigger than the keyboard control. Hold-to-record gesture is real; the
-                    // backing MediaRecorder capture is not wired this pass -- flagged, this
-                    // toggles a UI-only recording state, no audio is actually captured yet.
-                    Button(onClick = { recording = true }, modifier = Modifier.size(56.dp)) { Text("●") }
-                } else {
-                    Button(onClick = {
+                Button(
+                    onClick = {
                         direct.sendMessage(contact, draft)
                         draft = ""
-                    }) { Text(stringResource(R.string.action_send)) }
-                }
+                    },
+                    enabled = draft.isNotBlank(),
+                ) { Text(stringResource(R.string.action_send)) }
             }
         }
     }
@@ -267,28 +258,6 @@ private fun MessageBubble(message: DirectChatMessage) {
         }
         if (message.fromMe) {
             DeliveryStateIndicator(DeliveryState.Travelling, modifier = Modifier.padding(4.dp))
-        }
-    }
-}
-
-@Composable
-private fun VoiceRecordingBar(onCancel: () -> Unit, onSend: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(14.dp).background(MaterialTheme.colorScheme.error, androidx.compose.foundation.shape.CircleShape))
-            Spacer(Modifier.size(10.dp))
-            Text(stringResource(R.string.chats_voice_recording), style = MaterialTheme.typography.bodyMedium)
-        }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(stringResource(R.string.chats_voice_slide_to_cancel), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Button(onClick = onCancel) { Text(stringResource(R.string.action_back)) }
-            Button(onClick = onSend) { Text(stringResource(R.string.action_send)) }
         }
     }
 }

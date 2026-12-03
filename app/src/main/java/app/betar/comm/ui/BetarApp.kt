@@ -40,7 +40,6 @@ import app.betar.comm.ui.screens.feed.FeedTab
 import app.betar.comm.ui.screens.nearby.NearbyScreen
 import app.betar.comm.ui.screens.onboarding.OnboardingFlow
 import app.betar.comm.ui.screens.you.AppearanceScreen
-import app.betar.comm.ui.screens.you.LanguageScreen
 import app.betar.comm.ui.screens.you.PrivacyScreen
 import app.betar.comm.ui.screens.you.YouHomeScreen
 import app.betar.comm.ui.theme.AppearancePrefs
@@ -138,7 +137,7 @@ private fun MainExperience() {
     }
 }
 
-private enum class YouRoute { Home, Language, Appearance, Privacy, Documents, DocDetail }
+private enum class YouRoute { Home, Appearance, Privacy, Documents, DocDetail }
 private enum class DocRoute { Privacy, Terms, Safety, Permissions, Licenses, About, Guide }
 
 @Composable
@@ -166,12 +165,10 @@ private fun YouTab() {
 
     when (route) {
         YouRoute.Home -> YouHomeScreen(
-            onOpenLanguage = { route = YouRoute.Language },
             onOpenAppearance = { route = YouRoute.Appearance },
             onOpenPrivacy = { route = YouRoute.Privacy },
             onOpenDocuments = { route = YouRoute.Documents },
         )
-        YouRoute.Language -> backBar("Language", { route = YouRoute.Home }) { LanguageScreen() }
         YouRoute.Appearance -> backBar("Appearance", { route = YouRoute.Home }) { AppearanceScreen() }
         YouRoute.Privacy -> backBar("Privacy", { route = YouRoute.Home }) { PrivacyScreen() }
         YouRoute.Documents -> if (docRoute == null) {

@@ -43,10 +43,8 @@ import java.util.Locale
  * than each hand-rolling its own layout.
  *
  * "each with a read aloud control" (§9): backed by the platform's own [TextToSpeech], not a
- * stub. Speaks [summary] plus every section body concatenated in order. Bengali readback quality
- * depends on whether the device has a Bengali TTS voice installed; if not, [TextToSpeech] simply
- * falls back to whatever voice it has, which is a real device-capability gap, not something this
- * screen can fix.
+ * stub. Speaks [summary] plus every section body concatenated in order, in the device's
+ * default English voice.
  */
 data class DocumentSection(val title: String?, val body: String)
 

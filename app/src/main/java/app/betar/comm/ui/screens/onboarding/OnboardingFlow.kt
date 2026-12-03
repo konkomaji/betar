@@ -1,8 +1,6 @@
 package app.betar.comm.ui.screens.onboarding
 
 import android.content.Context
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -23,9 +21,9 @@ private const val KEY_STEP = "step"
  * display username, not just a nickname field.
  *
  * The step is saved to SharedPreferences on every advance, not only held in Compose state.
- * Picking a language calls setApplicationLocales, which recreates the activity, and the app can
- * also be killed mid-onboarding (for example while a permission dialog is open). Before
- * 2026-12-02 either one sent the user back to step 0 (found on-device 2026-11-29). The saved
+ * The app can be killed mid-onboarding (for example while a permission dialog is open). Before
+ * 2026-12-02 that sent the user back to step 0 (found on-device 2026-11-29). The language picker
+ * step was removed 2026-12-03: the app is English only (US). The saved
  * step is never cleared: once onboarding finishes, BetarApp's "done" flag (same prefs file)
  * keeps this flow from running again, so the stale value is never read.
  */
@@ -33,21 +31,16 @@ private const val KEY_STEP = "step"
 fun OnboardingFlow(onFinished: () -> Unit) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences(PREFS, Context.MODE_PRIVATE) }
-    var step by remember { mutableIntStateOf(prefs.getInt(KEY_STEP, 0).coerceIn(0, 4)) }
+    var step by remember { mutableIntStateOf(prefs.getInt(KEY_STEP, 0).coerceIn(0, 3)) }
     fun advanceTo(next: Int) {
         prefs.edit().putInt(KEY_STEP, next).apply()
         step = next
     }
 
     when (step) {
-        0 -> LanguagePickerScreen(onLanguageSelected = { tag ->
-            // Save first: setApplicationLocales may recreate the activity straight away.
-            advanceTo(1)
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
-        })
-        1 -> IntroPagerScreen(onFinished = { advanceTo(2) })
-        2 -> IdentityScreen(onDone = { advanceTo(3) })
-        3 -> PermissionsExplainerScreen(onDone = { advanceTo(4) })
-        4 -> BatteryGuidanceScreen(onDone = onFinished)
+        0 -> IntroPagerScreen(onFinished = { advanceTo(1) })
+        1 -> IdentityScreen(onDone = { advanceTo(2) })
+        2 -> PermissionsExplainerScreen(onDone = { advanceTo(3) })
+        3 -> BatteryGuidanceScreen(onDone = onFinished)
     }
 }

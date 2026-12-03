@@ -4,28 +4,15 @@
     <string name="mesh_relay_notification_title">Betar relay active</string>
     <string name="mesh_relay_notification_text">Advertising and relaying for nearby devices</string>
 
-    <!-- Onboarding (DESIGN-BRIEF.md §9 screens 1-5). Only English and Bengali ship
-         (docs/LOCALIZATION-UX.md §1); no other language, no placeholder rows for languages
-         not actually bundled. -->
-    <string name="onboarding_continue">Continue</string>
+    <!-- Onboarding. English (US) only; localisation was dropped 2026-12-03. -->
     <string name="onboarding_read_aloud">Read this out</string>
     <string name="onboarding_skip">Skip</string>
     <string name="onboarding_panel_1">Works with no internet</string>
-    <string name="onboarding_panel_2">Your phone passes messages for others</string>
-    <string name="onboarding_panel_3">Reach anyone nearby, even with no network</string>
-    <string name="onboarding_nickname_title">What should people call you?</string>
-    <string name="onboarding_nickname_subtitle">Only phones near you ever see this. You can change it or leave it as it is.</string>
-    <string name="onboarding_nickname_picked_for_you">We picked this one for you</string>
-    <string name="onboarding_nickname_privacy_note">No phone number. No email. Nothing to sign in to.</string>
-    <string name="onboarding_nickname_start_button">Start using Betar</string>
-    <string name="onboarding_nickname_skip">Skip this</string>
     <string name="onboarding_permissions_title">What to allow</string>
     <string name="onboarding_permission_nearby_title">Nearby devices</string>
     <string name="onboarding_permission_nearby_body">So your phone can see other phones and hand messages to them.</string>
     <string name="onboarding_permission_location_title">Location while using</string>
     <string name="onboarding_permission_location_body">Only to tag a post to a location-scoped room, or to share your location once in a chat. Off unless you choose it, never continuous.</string>
-    <string name="onboarding_permission_mic_title">Microphone</string>
-    <string name="onboarding_permission_mic_body">So you can send a voice note instead of typing.</string>
     <string name="onboarding_permission_notifications_title">Notifications</string>
     <string name="onboarding_permission_notifications_body">So you hear an alert when the phone is in your pocket.</string>
     <string name="onboarding_permission_no_internet_note">Betar never needs your internet connection to work with people nearby. If any device near you reaches the internet, it bridges content further, but that is never required.</string>
@@ -41,53 +28,22 @@
     <string name="onboarding_battery_later">Later</string>
 
     <!-- Identity screen -->
-    <string name="identity_subtitle">One stable identity, persisted across restarts.</string>
-    <string name="identity_show_button">Show my identity</string>
-    <string name="identity_fingerprint_label">Fingerprint:</string>
-    <string name="identity_safety_string_label">Safety string:</string>
-    <string name="identity_native_lib_error">Native library not loaded: %1$s</string>
 
     <!-- Mesh (BLE) screen -->
-    <string name="mesh_title">Mesh (BLE)</string>
-    <string name="mesh_description">Real android.bluetooth.* driver -- advertise + scan, GATT server + client, running in a foreground service so it keeps working when backgrounded.</string>
-    <string name="mesh_stop_button">Stop mesh</string>
-    <string name="mesh_start_button">Start mesh</string>
-    <string name="mesh_connected_peers">Connected peers: %1$d</string>
-    <string name="mesh_enable_bluetooth_first">Enable Bluetooth first</string>
-    <string name="mesh_permissions_denied">Permissions denied -- mesh needs all of them to run</string>
-    <string name="mesh_battery_guidance">For reliable background relay, exempt this app from battery optimization. Some devices (Xiaomi, Oppo, Vivo, realme, Samsung...) also need a separate \"autostart\"/\"protected apps\" setting -- see docs/TRANSPORT.md §6.</string>
-    <string name="mesh_allow_background_button">Allow background activity</string>
-    <string name="mesh_open_autostart_button">Open device autostart settings</string>
-    <string name="mesh_no_autostart_setting">No known autostart setting for %1$s -- check device settings manually</string>
 
     <!-- Messaging (Direct + Broadcast + Channel; Group still deferred) -->
-    <string name="messaging_title">Messaging</string>
-    <string name="messaging_subtitle">Direct (Noise XX -&gt; Double Ratchet), Broadcast, Channel, and Group (MLS).</string>
-    <string name="broadcast_title">Broadcast (everyone nearby, unsigned -- see class doc)</string>
     <string name="message_label">Message</string>
-    <string name="direct_title">Direct</string>
-    <string name="direct_my_fingerprint_label">My fingerprint (share this so others can add you):</string>
-    <string name="direct_contact_fingerprint_label">Contact\'s fingerprint (64 hex chars)</string>
-    <string name="direct_contact_row">%1$s… (%2$s)</string>
     <string name="direct_waiting_handshake">Waiting for handshake to complete (both devices need mesh contact)…</string>
-    <string name="direct_async_init_button">Message now via their prekey bundle (works even offline)</string>
-    <string name="direct_chat_me_prefix">Me: </string>
-    <string name="direct_chat_them_prefix">Them: </string>
 
     <!-- Channel (passphrase-derived shared board, unsigned; see class doc) -->
-    <string name="channel_title">Channel</string>
     <string name="channel_passphrase_label">Passphrase (e.g. \"north-gate-42\")</string>
     <string name="channel_join_button">Join</string>
-    <string name="channel_session_row">%1$s (%2$s…)</string>
 
     <!-- Group (MLS, real membership; see class doc for the manual key-exchange flow) -->
     <string name="group_title">Group</string>
     <string name="group_label_hint">Group name (local label only)</string>
     <string name="group_create_button">Create</string>
     <string name="group_my_key_package_button">Show my key package (to be invited)</string>
-    <string name="group_key_package_label">Your key package -- share this with whoever is adding you:</string>
-    <string name="group_welcome_label">Welcome (from whoever added you)</string>
-    <string name="group_join_button">Join</string>
     <string name="group_add_member_label">New member\'s key package</string>
     <string name="group_add_member_button">Add</string>
     <string name="group_add_member_commit_label">Commit -- share with every other existing member:</string>
@@ -119,12 +75,8 @@
 
 
     <!-- Shared action labels -->
-    <string name="action_post">Post</string>
-    <string name="action_add">Add</string>
-    <string name="action_open">Open</string>
     <string name="action_back">Back</string>
     <string name="action_send">Send</string>
-    <string name="action_acknowledge">Acknowledge</string>
 
 
     <!-- Documents (DESIGN-BRIEF.md §9 screens 40-46), real final copy, adapted from the same
@@ -143,7 +95,7 @@
     <string name="doc_privacy_nearby_title">What nearby phones can and cannot see</string>
     <string name="doc_privacy_nearby_body">A nearby phone can see that your device is present and can pass along messages addressed through it, the same way any phone in the mesh does. It cannot read a message that is not addressed to it: only the person you are writing to can read it.</string>
     <string name="doc_privacy_permissions_title">Permissions, and why</string>
-    <string name="doc_privacy_permissions_body">Betar asks for Bluetooth and Wi-Fi Direct permissions to find and talk to nearby phones. It asks for location to tag a post to a nearby room or share your place once in a chat, and on some Android versions because the system requires it for nearby discovery. It is never used to track you. It asks for the microphone only for voice notes. You can deny location and the microphone, and the mesh still works. It never asks for your contacts.</string>
+    <string name="doc_privacy_permissions_body">Betar asks for Bluetooth and Wi-Fi Direct permissions to find and talk to nearby phones. It asks for location to tag a post to a nearby room or share your place once in a chat, and on some Android versions because the system requires it for nearby discovery. It is never used to track you. You can deny location, and the mesh still works. It never asks for your contacts.</string>
     <string name="doc_privacy_children_title">Children</string>
     <string name="doc_privacy_children_body">Betar does not collect personal information from anyone, including children, because it does not collect personal information at all.</string>
     <string name="doc_privacy_verify_title">How to check this yourself</string>
@@ -165,11 +117,10 @@
     <string name="doc_safety_no_review_body">The cryptography and protocol design follow established, published approaches, but the implementation has not yet had an independent audit. Treat it as you would any early-stage software handling sensitive communication: useful, actively developed, not yet independently verified.</string>
 
     <string name="doc_permissions_title">Permissions explained</string>
-    <string name="doc_permissions_summary">Most permissions Betar asks for exist to find and talk to nearby phones. Location and the microphone are optional and only used when you choose a feature that needs them.</string>
+    <string name="doc_permissions_summary">Most permissions Betar asks for exist to find and talk to nearby phones. Location is optional and only used when you choose a feature that needs it.</string>
     <string name="doc_permissions_bluetooth">Bluetooth: to find and connect to nearby phones directly.</string>
     <string name="doc_permissions_wifi_direct">Wi-Fi Direct: a second, independent way to find and connect to nearby phones, used alongside Bluetooth.</string>
     <string name="doc_permissions_location">Location: to tag a post to a nearby room, or share your place once in a chat, only when you tap it. Some Android versions also require it for nearby-device discovery. Never used to track where you are. Optional.</string>
-    <string name="doc_permissions_microphone">Microphone: only to record a voice note when you hold the record button. Optional.</string>
     <string name="doc_permissions_notifications">Notifications: to show that mesh relay is running in the background.</string>
     <string name="doc_permissions_battery">Battery optimization exemption: so relay keeps working while the app is backgrounded. Optional.</string>
 
@@ -191,7 +142,6 @@
     <string name="doc_about_repo_button">View the source</string>
 
     <string name="doc_guide_title">How Betar works</string>
-    <string name="doc_guide_summary">Local mesh, the relay bridge, Feed rooms, Community Notes, your ID, and panic wipe, in plain language.</string>
 
     <string name="documents_index_title">Documents</string>
     <string name="documents_index_guide_hint">Local mesh, the relay bridge, Feed rooms, Community Notes, and your ID, explained.</string>
@@ -242,22 +192,17 @@
     <string name="chats_message_action_resend">Resend</string>
     <string name="chats_message_action_copy">Copy</string>
     <string name="chats_message_action_delete_for_me">Delete for me</string>
-    <string name="chats_voice_recording">Recording</string>
-    <string name="chats_voice_slide_to_cancel">Slide to cancel</string>
     <string name="chats_join_channel_warning_title">Anyone can walk in</string>
     <string name="chats_join_channel_warning_body">Anybody who knows this name and passphrase can read everything written in this group, including what was written before they joined. Use it for village notices, not for private things.</string>
     <string name="chats_open_channel_reminder">Anyone who knows the name and passphrase can read this</string>
     <string name="chats_group_open_conversation">Open conversation</string>
-    <string name="chats_open_group_reminder">Anyone who knows the name and passphrase can read this</string>
 
     <!-- You tab (DESIGN-BRIEF.md §9 screens 33-39) -->
-    <string name="you_row_language">Language</string>
     <string name="you_row_appearance">Appearance</string>
     <string name="you_row_privacy">Privacy</string>
     <string name="you_scannable_code_placeholder">Scannable code</string>
     <string name="you_verification_code_label">Short verification code</string>
     <string name="you_copy_identity_button">Copy</string>
-    <string name="you_language_note">Changing this changes the app straight away. Nothing is downloaded.</string>
     <string name="you_appearance_light">Light</string>
     <string name="you_appearance_dark">Dark</string>
     <string name="you_appearance_follow_system">Follow phone</string>

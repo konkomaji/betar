@@ -46,7 +46,6 @@ import app.betar.comm.ui.theme.BetarPolygonShapes
  * onboarding rework and left for this screen to fix. One store now, not two. */
 @Composable
 fun YouHomeScreen(
-    onOpenLanguage: () -> Unit,
     onOpenAppearance: () -> Unit,
     onOpenPrivacy: () -> Unit,
     onOpenDocuments: () -> Unit,
@@ -60,7 +59,6 @@ fun YouHomeScreen(
     // builder lambda: LazyListScope's content lambda is not itself @Composable (only item{}/
     // items{} content is), so stringResource() can't be called directly inside it.
     val rows = listOf(
-        Triple(stringResource(R.string.you_row_language), BetarPolygonShapes.hexagon, onOpenLanguage),
         Triple(stringResource(R.string.you_row_appearance), BetarPolygonShapes.cookie9, onOpenAppearance),
         Triple(stringResource(R.string.you_row_privacy), BetarPolygonShapes.pentagon, onOpenPrivacy),
         Triple(stringResource(R.string.documents_index_title), BetarPolygonShapes.scallop12, onOpenDocuments),

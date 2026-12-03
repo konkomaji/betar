@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
-import android.os.Build
 import android.os.CancellationSignal
 import androidx.core.content.ContextCompat
 import app.betar.comm.messaging.GeoPoint
@@ -42,11 +41,7 @@ object LocationHelper {
         // Try each usable provider in turn until one returns a fix. A provider can be enabled
         // and still return null (GPS indoors, for example), so one failure is not the end.
         for (provider in candidateProviders(locationManager, fine)) {
-            val location = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                getCurrentLocationModern(locationManager, provider)
-            } else {
-                requestSingleUpdateLegacy(locationManager, provider)
-            }
+            val location = getCurrentLocation(locationManager, provider)
             if (location != null) return GeoPoint(latitude = location.latitude, longitude = location.longitude)
         }
         return null
@@ -58,7 +53,7 @@ object LocationHelper {
     /** GPS first for accuracy, but only with ACCESS_FINE_LOCATION: with only the approximate
      *  permission (the user picked "Approximate" in the Android 12+ dialog) a GPS request throws
      *  SecurityException, so this used to return null every time (found on-device 2026-12-02).
-     *  The network provider, and the framework's fused provider on API 31+, both work with
+     *  The network provider, and the framework's fused provider, both work with
      *  either permission; the system coarsens the result itself when only COARSE is held. The
      *  fused provider here is the platform's own, not Play Services'. Empty when the device has
      *  none of them enabled (common on an emulator with no location set). */
@@ -66,13 +61,13 @@ object LocationHelper {
         val ordered = buildList {
             if (fine) add(LocationManager.GPS_PROVIDER)
             add(LocationManager.NETWORK_PROVIDER)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) add(LocationManager.FUSED_PROVIDER)
+            add(LocationManager.FUSED_PROVIDER)
         }
         return ordered.filter { runCatching { locationManager.isProviderEnabled(it) }.getOrDefault(false) }
     }
 
     @SuppressLint("MissingPermission") // checked in getOneShotLocation before either read path is called
-    private suspend fun getCurrentLocationModern(locationManager: LocationManager, provider: String): Location? =
+    private suspend fun getCurrentLocation(locationManager: LocationManager, provider: String): Location? =
         suspendCoroutine { continuation ->
             try {
                 locationManager.getCurrentLocation(
@@ -82,29 +77,6 @@ object LocationHelper {
                 ) { location -> continuation.resume(location) }
             } catch (e: Exception) {
                 continuation.resume(null)
-            }
-        }
-
-    @Suppress("DEPRECATION") // requestSingleUpdate is the only one-shot API before API 30
-    @SuppressLint("MissingPermission")
-    private suspend fun requestSingleUpdateLegacy(locationManager: LocationManager, provider: String): Location? =
-        suspendCoroutine { continuation ->
-            var resumed = false
-            val listener = object : android.location.LocationListener {
-                override fun onLocationChanged(location: Location) {
-                    if (!resumed) {
-                        resumed = true
-                        continuation.resume(location)
-                    }
-                }
-            }
-            try {
-                locationManager.requestSingleUpdate(provider, listener, null)
-            } catch (e: Exception) {
-                if (!resumed) {
-                    resumed = true
-                    continuation.resume(null)
-                }
             }
         }
 }
