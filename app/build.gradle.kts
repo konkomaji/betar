@@ -123,6 +123,8 @@ dependencies {
     // shapes are hand-rolled to match design/Betar Design System.dc.html's own path math
     // instead (see ui/theme/Shape.kt) rather than borrowed from MaterialShapes.
     implementation("androidx.compose.material3:material3")
+    // Material icons (Apache-2.0). Frozen at 1.7.8 upstream; R8 strips unused icons in release.
+    implementation("androidx.compose.material:material-icons-extended:1.7.8")
     implementation("androidx.compose.ui:ui-tooling-preview")
     // Bottom-nav + screen routing for the real 5-destination IA (DESIGN-BRIEF.md §8), replacing
     // MainActivity's single scrolling column of every feature stacked in one screen.

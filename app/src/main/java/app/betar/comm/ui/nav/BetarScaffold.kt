@@ -6,7 +6,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.HorizontalDivider
@@ -38,19 +36,20 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import app.betar.comm.ui.components.MeshRibbon
+import app.betar.comm.ui.components.LocalSignal
+import app.betar.comm.ui.components.SignalInfo
+import androidx.compose.runtime.CompositionLocalProvider
 import app.betar.comm.ui.components.MeshRibbonState
 import app.betar.comm.ui.theme.BetarColors
 import app.betar.comm.ui.theme.PillShape
 
 /**
- * The app shell: the signal ribbon at the top and a full-width bottom bar with three labelled
- * tabs (redesign 2026-12-04; DESIGN-PHILOSOPHY.md §4.1). The bar is flush with the bottom edge,
- * not a floating capsule, and there is no FAB: New post and New chat live in each screen's top
- * bar.
+ * The app shell: a full-width bottom bar with three labelled tabs (redesign 2026-12-04;
+ * DESIGN-PHILOSOPHY.md §4.1). The bar is flush with the bottom edge, not a floating capsule, and
+ * there is no FAB: New post and New chat live in each screen's header.
  *
- * Tapping the ribbon opens the Nearby screen ([onOpenNearby]) now that Nearby is not a tab. The
- * ribbon itself becomes the signal pill + Network sheet when the screens are rebuilt.
+ * Mesh status is no longer a ribbon above everything. [ribbonState] and [onOpenNearby] are
+ * provided through [LocalSignal], and each tab header shows them as the signal pill.
  */
 @Composable
 fun BetarScaffold(
@@ -60,22 +59,12 @@ fun BetarScaffold(
     onOpenNearby: () -> Unit,
     content: @Composable (padding: PaddingValues) -> Unit,
 ) {
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        // .statusBarsPadding(): Scaffold does not inset a plain composable in topBar (only
-        // TopAppBar does that itself). Without it the ribbon sat under the status bar.
-        topBar = {
-            MeshRibbon(
-                state = ribbonState,
-                modifier = Modifier
-                    .statusBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .clip(PillShape)
-                    .clickable(onClick = onOpenNearby),
-            )
-        },
-        bottomBar = { BetarBottomBar(current = current, onSelected = onDestinationSelected) },
-    ) { padding -> content(padding) }
+    CompositionLocalProvider(LocalSignal provides SignalInfo(ribbonState, onOpenNearby)) {
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            bottomBar = { BetarBottomBar(current = current, onSelected = onDestinationSelected) },
+        ) { padding -> content(padding) }
+    }
 }
 
 @Composable
