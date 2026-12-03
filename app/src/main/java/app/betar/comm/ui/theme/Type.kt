@@ -1,37 +1,86 @@
 package app.betar.comm.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
-// FontFamily.Default for now. DESIGN-BRIEF.md §6 calls for Noto Sans plus Noto Sans Bengali
-// and Noto Sans Devanagari bundled with the app (not loaded from a CDN, since Betar requests
-// no INTERNET permission at all) -- the actual font files are not yet vendored under
-// res/font/, so this is a real, flagged gap, not a silent substitution. Swap
-// FontFamily.Default below for the bundled FontFamily once those files land.
-private val BetarFontFamily = FontFamily.Default
+/**
+ * Geist (Vercel, SIL OFL 1.1), chosen by the owner 2026-12-04. It is bundled in the APK, never
+ * fetched at runtime: Betar must work with no internet and must not call a font CDN.
+ * See [BetarFontFamily] in Fonts.kt for where the file comes from.
+ *
+ * Sizes follow Instagram on Android (DESIGN-PHILOSOPHY.md §5.2). They are measured from the
+ * Instagram app, not taken from a published spec. All sizes are sp, so the system font size
+ * setting scales them; there is no in-app text-size control.
+ *
+ * Tracking: Geist reads best slightly tight. Body -0.004em, headings -0.024em.
+ */
+private val Body = (-0.004).em
+private val Heading = (-0.024).em
 
-// Sizes transcribed from the font-size values in design/Betar Design System.dc.html
-// (7-40px scale), with DESIGN-BRIEF.md §5.7's "body text 18sp minimum" hard constraint
-// applied to every body role, not just bodyLarge.
+// Labels and single-line UI text: center the glyphs in the line box and trim the font's extra
+// leading above the first line and below the last, so padding around a button label or tab
+// label matches what you see. Same idea as CSS `text-box: trim-both cap alphabetic`.
+private val Tight = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.Both)
+// Running text keeps its leading on both ends so paragraphs space normally.
+private val Running = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
+private val NoFontPadding = PlatformTextStyle(includeFontPadding = false)
+
+private fun style(
+    size: Int,
+    line: Int,
+    weight: FontWeight,
+    tracking: TextUnit,
+    lineStyle: LineHeightStyle,
+) = TextStyle(
+    fontFamily = BetarFontFamily,
+    fontWeight = weight,
+    fontSize = size.sp,
+    lineHeight = line.sp,
+    letterSpacing = tracking,
+    lineHeightStyle = lineStyle,
+    platformStyle = NoFontPadding,
+)
+
 val BetarTypography = Typography(
-    displayLarge = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.ExtraBold, fontSize = 40.sp, lineHeight = 46.sp, letterSpacing = (-0.02).sp),
-    displayMedium = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.ExtraBold, fontSize = 34.sp, lineHeight = 40.sp, letterSpacing = (-0.02).sp),
-    displaySmall = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 36.sp),
-    headlineLarge = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.Bold, fontSize = 26.sp, lineHeight = 32.sp),
-    headlineMedium = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.Bold, fontSize = 24.sp, lineHeight = 30.sp),
-    headlineSmall = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, lineHeight = 28.sp),
-    titleLarge = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 26.sp),
-    titleMedium = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 24.sp),
-    titleSmall = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.Medium, fontSize = 18.sp, lineHeight = 23.sp),
-    bodyLarge = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.Normal, fontSize = 19.sp, lineHeight = 28.sp),
-    bodyMedium = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.Normal, fontSize = 18.sp, lineHeight = 26.sp),
-    bodySmall = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.Normal, fontSize = 18.sp, lineHeight = 24.sp),
-    labelLarge = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp),
-    labelMedium = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.Medium, fontSize = 14.sp, lineHeight = 18.sp),
-    // Meta/caption use only (timestamps, redline annotations) -- deliberately below the 18sp
-    // body floor because it never carries content a user must read to act.
-    labelSmall = TextStyle(fontFamily = BetarFontFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.1.sp),
+    // Welcome screen wordmark and hero numbers only.
+    displayLarge = style(44, 48, FontWeight.Bold, Heading, Tight),
+    displayMedium = style(36, 40, FontWeight.Bold, Heading, Tight),
+    displaySmall = style(32, 38, FontWeight.Bold, Heading, Tight),
+    // Large screen title (Feed area name, Chats, You).
+    headlineLarge = style(28, 34, FontWeight.Bold, Heading, Tight),
+    headlineMedium = style(24, 30, FontWeight.Bold, Heading, Tight),
+    // Sheet and card titles.
+    headlineSmall = style(20, 26, FontWeight.Bold, Heading, Tight),
+    // Top bar title (when the large title has scrolled away).
+    titleLarge = style(16, 22, FontWeight.SemiBold, Body, Tight),
+    // Section titles.
+    titleMedium = style(17, 22, FontWeight.SemiBold, Heading, Tight),
+    // Names, emphasis.
+    titleSmall = style(15, 20, FontWeight.SemiBold, Body, Tight),
+    // List row titles, chat bubbles.
+    bodyLarge = style(15, 21, FontWeight.Normal, Body, Running),
+    // Post text, body copy.
+    bodyMedium = style(14, 20, FontWeight.Normal, Body, Running),
+    // Secondary lines, metadata.
+    bodySmall = style(13, 18, FontWeight.Normal, Body, Running),
+    // Buttons (15sp; full-width buttons may use 16sp via copy()).
+    labelLarge = style(15, 20, FontWeight.SemiBold, Body, Tight),
+    // Tab labels, chips.
+    labelMedium = style(12, 16, FontWeight.Medium, 0.em, Tight),
+    // Captions, timestamps.
+    labelSmall = style(12, 16, FontWeight.Normal, Body, Tight),
+)
+
+/** IDs like `#K7Q2XA` are set in monospace so similar characters can't be confused. */
+val BetarMono = TextStyle(
+    fontFamily = FontFamily.Monospace,
+    fontWeight = FontWeight.Medium,
+    letterSpacing = 0.04.em,
 )

@@ -6,127 +6,133 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-// Tokens transcribed from the locked Civic Calm design, docs/design-concepts/betar-design-D-civic-calm.html
-// and docs/assets/style.css in this repo (both already recoloured 2026-10-31 for the pivot).
-// Recoloured here 2026-11-01 from the pre-pivot brand blue to Civic Calm's warm sage and
-// cream: same structure, same semantic-role decisions, only hue values changed. Dark and
-// high-contrast values below that the design pass does not specify are derived here (kept at
-// the same hue, pushed to the correct tone) and are not yet designer-approved, flagged
-// rather than presented as settled, same caveat the pre-pivot version carried.
+// Redesign palette, 2026-12-04. Values come from the approved HTML preview
+// (local/design-2026-12-02/preview/styles.css, `.light` / `.dark` tokens) and
+// DESIGN-PHILOSOPHY.md §5.1. Replaces the Civic Calm sage-and-cream palette.
+//
+// Rules carried over from Civic Calm:
+// - Accent green means "the app" (buttons, active tab, links). It is never the only signal for
+//   state; a shape, icon or word always comes with it.
+// - Danger red is for destructive actions and panic wipe only.
+// - Warning amber is for "unverified" and caution notes.
 
-private val SageDark = Color(0xFF5F7D64)
-private val DeeperSage = Color(0xFF3F5742)
-private val Cream = Color(0xFFFAF6EF)
-private val LiftedSurface = Color(0xFFFFFDF9)
-private val Ink = Color(0xFF2F2B26)
+// ---- light ----
+private val Accent = Color(0xFF0A7A5A)
+private val AccentSoft = Color(0xFFE2F2EB)
+private val Bg = Color(0xFFFFFFFF)
+private val BgGrouped = Color(0xFFF2F2F7)   // grouped-list background (You, settings)
+private val Fill = Color(0xFFEFEFF4)        // chips, inputs, pills
+private val Fill2 = Color(0xFFE5E5EA)
+private val Text1 = Color(0xFF0B0B0C)
+private val Text2 = Color(0xFF6C6C70)
+private val Text3 = Color(0xFFAEAEB2)
+private val Separator = Color(0x3D3C3C43)   // rgba(60,60,67,.24)
+private val Relay = Color(0xFF4F5BD5)
+private val YouOrange = Color(0xFFB4500B)
+private val Warn = Color(0xFFA15C00)
+private val WarnSoft = Color(0xFFFFF1DC)
+private val Danger = Color(0xFFD7322C)
+private val DangerSoft = Color(0xFFFDEBEA)
 
-// Civic Calm's danger colour is a soft brick, not an alarm red -- matches the direction's
-// "trustworthy civic service, not a hacker tool" character. Still panic-wipe-only, never
-// anything else, same rule as before the pivot, just a different hue.
-private val EmergencyBrick = Color(0xFFAE5B46)
-private val EmergencyBrickDark = Color(0xFF7A3F2F)
-private val EmergencyContainerLight = Color(0xFFF3E2DD)
-private val OnEmergencyContainerLight = Color(0xFF5C2E22)
-
-// Civic Calm merges "connected/verified" into the same sage as the brand colour itself --
-// calm green already reads as trustworthy, no separate bright green needed.
-private val ConnectedSage = Color(0xFF5F7D64)
-private val ConnectedSageDark = Color(0xFF3F5742)
-private val ConnectedContainerLight = Color(0xFFE7EFE7)
-private val OnConnectedContainerLight = Color(0xFF3F5742)
-
-// Standard Material error role is deliberately NOT red here, same as before the pivot: the
-// error role is amber, and the custom emergency role owns brick. That colour means panic
-// wipe and nothing else, never form errors or destructive actions.
-private val CautionAmber = Color(0xFFC98A4B)
-private val CautionAmberDark = Color(0xFF8A5B27)
-private val CautionContainerLight = Color(0xFFF4E6D4)
-
-private val NeutralSlate = Color(0xFF6B6459)
-private val NeutralSlateDark = Color(0xFF4A443B)
-private val SecondaryContainerLight = Color(0xFFF3EDE2)
-private val OnSecondaryContainerLight = Color(0xFF2F2B26)
-private val OutlineLight = Color(0xFFE4DBCB)
-private val OutlineVariantLight = Color(0xFFEFE8DA)
+// ---- dark ----
+private val AccentD = Color(0xFF3DD9A4)
+private val OnAccentD = Color(0xFF03261B)
+private val AccentSoftD = Color(0xFF0F2E25)
+private val BgD = Color(0xFF000000)
+private val CellD = Color(0xFF1C1C1E)
+private val Fill2D = Color(0xFF2C2C2E)
+private val Text2D = Color(0xFF98989F)
+private val Text3D = Color(0xFF5A5A5F)
+private val SeparatorD = Color(0x8C545458)  // rgba(84,84,88,.55)
+private val RelayD = Color(0xFF8F98FF)
+private val YouOrangeD = Color(0xFFFF9F4A)
+private val WarnD = Color(0xFFF5B83D)
+private val WarnSoftD = Color(0xFF33260A)
+private val DangerD = Color(0xFFFF6961)
+private val DangerSoftD = Color(0xFF3A1715)
 
 fun betarLightColorScheme() = lightColorScheme(
-    primary = DeeperSage,
+    primary = Accent,
     onPrimary = Color.White,
-    primaryContainer = SecondaryContainerLight,
-    onPrimaryContainer = OnSecondaryContainerLight,
-    secondary = NeutralSlate,
+    primaryContainer = AccentSoft,
+    onPrimaryContainer = Accent,
+    secondary = Text2,
     onSecondary = Color.White,
-    secondaryContainer = SecondaryContainerLight,
-    onSecondaryContainer = Ink,
-    tertiary = SageDark,
+    secondaryContainer = Fill,
+    onSecondaryContainer = Text1,
+    tertiary = Relay,
     onTertiary = Color.White,
-    background = Cream,
-    onBackground = Ink,
-    surface = LiftedSurface,
-    onSurface = Ink,
-    surfaceVariant = SecondaryContainerLight,
-    onSurfaceVariant = NeutralSlateDark,
-    outline = OutlineLight,
-    outlineVariant = OutlineVariantLight,
-    // Error role carries caution/unverified, not destructive brick -- see note above.
-    error = CautionAmber,
+    background = Bg,
+    onBackground = Text1,
+    surface = Bg,
+    onSurface = Text1,
+    surfaceVariant = Fill,
+    onSurfaceVariant = Text2,
+    surfaceContainerLowest = Bg,
+    surfaceContainerLow = BgGrouped,
+    surfaceContainer = Fill,
+    surfaceContainerHigh = Fill2,
+    surfaceContainerHighest = Fill2,
+    outline = Text3,
+    outlineVariant = Separator,
+    error = Danger,
     onError = Color.White,
-    errorContainer = CautionContainerLight,
-    onErrorContainer = CautionAmberDark,
+    errorContainer = DangerSoft,
+    onErrorContainer = Danger,
+    scrim = Color(0x47000000),
 )
 
-// Derived: same hues, dark-surface tones. Not present in the design pass yet.
 fun betarDarkColorScheme() = darkColorScheme(
-    primary = Color(0xFF9FBFA3),
-    onPrimary = Color(0xFF1A2E1D),
-    primaryContainer = Color(0xFF324236),
-    onPrimaryContainer = Color(0xFFE7EFE7),
-    secondary = Color(0xFFCFC6B4),
-    onSecondary = Color(0xFF332F27),
-    secondaryContainer = Color(0xFF433F35),
-    onSecondaryContainer = Color(0xFFEDE6D8),
-    tertiary = SageDark,
-    onTertiary = Color(0xFF1A2E1D),
-    background = Color(0xFF1C1A16),
-    onBackground = Color(0xFFEFE9DD),
-    surface = Color(0xFF262320),
-    onSurface = Color(0xFFEFE9DD),
-    surfaceVariant = Color(0xFF433F35),
-    onSurfaceVariant = OutlineVariantLight,
-    outline = Color(0xFF8A8376),
-    outlineVariant = Color(0xFF433F35),
-    error = Color(0xFFE0B378),
-    onError = Color(0xFF3F2E00),
-    errorContainer = CautionAmberDark,
-    onErrorContainer = CautionContainerLight,
+    primary = AccentD,
+    onPrimary = OnAccentD,
+    primaryContainer = AccentSoftD,
+    onPrimaryContainer = AccentD,
+    secondary = Text2D,
+    onSecondary = BgD,
+    secondaryContainer = CellD,
+    onSecondaryContainer = Color.White,
+    tertiary = RelayD,
+    onTertiary = BgD,
+    background = BgD,
+    onBackground = Color.White,
+    surface = BgD,
+    onSurface = Color.White,
+    surfaceVariant = CellD,
+    onSurfaceVariant = Text2D,
+    surfaceContainerLowest = BgD,
+    surfaceContainerLow = BgD,
+    surfaceContainer = CellD,
+    surfaceContainerHigh = Fill2D,
+    surfaceContainerHighest = Fill2D,
+    outline = Text3D,
+    outlineVariant = SeparatorD,
+    error = DangerD,
+    onError = BgD,
+    errorContainer = DangerSoftD,
+    onErrorContainer = DangerD,
+    scrim = Color(0x80000000),
 )
 
-// Sunlight / high-contrast variants: DESIGN-BRIEF.md still requires a high-contrast mode for
-// both light and dark for outdoor glare use (unchanged by the pivot). Pass here is a
-// straightforward contrast push (near-black on near-white, near-white on near-black); still
-// an engineering derivation, not a designer-supplied one.
+// Sunlight / high-contrast variants for outdoor glare (Appearance > Sunlight mode). Derived by
+// pushing text and accent to maximum contrast; not a separate designed palette.
 fun betarLightHighContrastColorScheme() = betarLightColorScheme().copy(
-    background = Color.White,
-    surface = Color.White,
-    onBackground = Color.Black,
+    primary = Color(0xFF00573F),
     onSurface = Color.Black,
-    primary = Color(0xFF2F3F32),
-    outline = Color(0xFF4A443B),
+    onBackground = Color.Black,
+    onSurfaceVariant = Color(0xFF3C3C40),
+    outline = Color(0xFF6C6C70),
 )
 
 fun betarDarkHighContrastColorScheme() = betarDarkColorScheme().copy(
-    background = Color.Black,
-    surface = Color.Black,
-    onBackground = Color.White,
-    onSurface = Color.White,
-    primary = Color(0xFFCFE6D1),
-    outline = Color(0xFFCFC6B4),
+    primary = Color(0xFF7DF0C6),
+    onSurfaceVariant = Color(0xFFC7C7CC),
+    outline = Color(0xFF98989F),
 )
 
 /**
- * Semantic roles the design calls for that Material3's [androidx.compose.material3.ColorScheme]
- * has no slot for: emergency (brick, panic wipe only -- never errors/destructive actions) and
- * connected/verified (sage, always paired with a shape or icon, never colour alone).
+ * Roles the design needs that Material 3's [androidx.compose.material3.ColorScheme] has no slot
+ * for. Field names are kept from the Civic Calm version so call sites did not change:
+ * `emergency` is now the danger red, `connected` is now the accent green.
  */
 @Immutable
 data class BetarExtendedColors(
@@ -138,28 +144,53 @@ data class BetarExtendedColors(
     val onConnected: Color,
     val connectedContainer: Color,
     val onConnectedContainer: Color,
+    /** Posts and peers that arrived through an internet relay (vs. the nearby mesh). */
+    val relay: Color,
+    /** The user's own name in feeds and threads. */
+    val you: Color,
+    val warning: Color,
+    val warningContainer: Color,
+    /** Grouped-list page background (You, settings). Cells sit on it in [surface]. */
+    val groupedBackground: Color,
+    /** Grouped-list cell. */
+    val cell: Color,
+    val separator: Color,
 )
 
 val LightBetarExtendedColors = BetarExtendedColors(
-    emergency = EmergencyBrick,
+    emergency = Danger,
     onEmergency = Color.White,
-    emergencyContainer = EmergencyContainerLight,
-    onEmergencyContainer = OnEmergencyContainerLight,
-    connected = ConnectedSage,
+    emergencyContainer = DangerSoft,
+    onEmergencyContainer = Danger,
+    connected = Accent,
     onConnected = Color.White,
-    connectedContainer = ConnectedContainerLight,
-    onConnectedContainer = OnConnectedContainerLight,
+    connectedContainer = AccentSoft,
+    onConnectedContainer = Accent,
+    relay = Relay,
+    you = YouOrange,
+    warning = Warn,
+    warningContainer = WarnSoft,
+    groupedBackground = BgGrouped,
+    cell = Bg,
+    separator = Separator,
 )
 
 val DarkBetarExtendedColors = BetarExtendedColors(
-    emergency = Color(0xFFE0A89B),
-    onEmergency = EmergencyBrickDark,
-    emergencyContainer = EmergencyBrickDark,
-    onEmergencyContainer = EmergencyContainerLight,
-    connected = Color(0xFF9FBFA3),
-    onConnected = ConnectedSageDark,
-    connectedContainer = ConnectedSageDark,
-    onConnectedContainer = ConnectedContainerLight,
+    emergency = DangerD,
+    onEmergency = BgD,
+    emergencyContainer = DangerSoftD,
+    onEmergencyContainer = DangerD,
+    connected = AccentD,
+    onConnected = OnAccentD,
+    connectedContainer = AccentSoftD,
+    onConnectedContainer = AccentD,
+    relay = RelayD,
+    you = YouOrangeD,
+    warning = WarnD,
+    warningContainer = WarnSoftD,
+    groupedBackground = BgD,
+    cell = CellD,
+    separator = SeparatorD,
 )
 
 val LocalBetarExtendedColors = staticCompositionLocalOf { LightBetarExtendedColors }

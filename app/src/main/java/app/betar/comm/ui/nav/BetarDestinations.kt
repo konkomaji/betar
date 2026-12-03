@@ -1,19 +1,20 @@
 package app.betar.comm.ui.nav
 
-import androidx.compose.ui.graphics.Shape
-import app.betar.comm.ui.theme.BetarPolygonShapes
+import androidx.annotation.DrawableRes
+import app.betar.comm.R
 
 /**
- * The four bottom-nav destinations for the pivoted app (decided 2026-10-31: Betar is a
- * censorship-resistant social and chat platform, not a disaster-safety app). Matches the
- * locked Civic Calm design, docs/design-concepts/betar-design-D-civic-calm.html in the betar
- * repo: Feed, Nearby, Chats, You. Board and Map are removed, not repurposed, along with every
- * disaster-specific feature they carried.
+ * The three bottom-bar tabs (redesign 2026-12-04, DESIGN-PHILOSOPHY.md §4.1): Feed, Chats, You.
+ * Nearby is no longer a tab. Its screen opens from the signal ribbon at the top instead, since a
+ * tab that is usually empty is the "0 people nearby" problem Bitchat users complained about.
  */
-enum class BetarDestination(val route: String, val label: String, val icon: Shape) {
-    Feed(route = "feed", label = "Feed", icon = BetarPolygonShapes.cookie9),
-    Nearby(route = "nearby", label = "Nearby", icon = BetarPolygonShapes.scallop12),
-    Chats(route = "chats", label = "Chats", icon = BetarPolygonShapes.flower6),
-    You(route = "you", label = "You", icon = BetarPolygonShapes.pentagon),
+enum class BetarDestination(
+    val route: String,
+    val label: String,
+    @DrawableRes val icon: Int,
+    @DrawableRes val iconSelected: Int,
+) {
+    Feed(route = "feed", label = "Feed", icon = R.drawable.ic_tab_feed, iconSelected = R.drawable.ic_tab_feed_filled),
+    Chats(route = "chats", label = "Chats", icon = R.drawable.ic_tab_chats, iconSelected = R.drawable.ic_tab_chats_filled),
+    You(route = "you", label = "You", icon = R.drawable.ic_tab_you, iconSelected = R.drawable.ic_tab_you_filled),
 }
-

@@ -8,13 +8,13 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.cos
 import kotlin.math.sin
 
-// Corner radius scale transcribed from the border-radius values actually used across
-// design/Betar Design System.dc.html (8/14/20/26/28/999), not an invented M3 default scale.
+// Corner radii from the redesign preview (DESIGN-PHILOSOPHY.md §5.3, 2026-12-04):
+// small tags 8, inputs 14, bubbles/images 18, grouped cards 22, sheets and dialogs 28.
 val BetarShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
     small = RoundedCornerShape(14.dp),
-    medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(26.dp),
+    medium = RoundedCornerShape(18.dp),
+    large = RoundedCornerShape(22.dp),
     extraLarge = RoundedCornerShape(28.dp),
 )
 

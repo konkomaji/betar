@@ -5,20 +5,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 
 /**
- * Betar's design system entry point. Four themes per DESIGN-BRIEF.md §6: light (primary),
- * light high contrast (the outdoor "sunlight mode"), dark, and dark high contrast. No
- * dynamic/wallpaper-derived color -- the brief locks a specific brand palette, so this
- * intentionally does not branch on Android 12+ dynamic color like a stock M3 app would.
+ * Betar's design system entry point (redesign 2026-12-04, DESIGN-PHILOSOPHY.md §5). Light and
+ * dark, each with a sunlight / high-contrast variant for outdoor glare. No dynamic (wallpaper)
+ * colour: the accent green carries meaning (signal, primary action), so it must not change.
  *
- * This is stable Material 3, not Material 3 Expressive: [androidx.compose.material3.MaterialExpressiveTheme],
- * `MaterialShapes` and `MotionScheme` were stripped from material3's stable API in 1.4.0 and
- * only exist as public-experimental starting the 1.5.0-alpha artifact, which in turn needs
- * AGP 9.1.0 + compileSdk 37 -- a full toolchain migration out of scope for this pass (see
- * app/build.gradle.kts's note). The category shapes DESIGN-BRIEF.md §6 calls for are
- * hand-rolled in Shape.kt to match the design file's own path math instead of borrowed from
- * MaterialShapes. Spring-based motion on the mesh ribbon and send/receive (also §6) will need
- * its own `animateFloatAsState(spring(...))` calls at the component level when those
- * components are built, rather than a theme-wide MotionScheme.
+ * Stable Material 3, not Material 3 Expressive (that needs the 1.5.0-alpha artifact, AGP 9.1.0
+ * and compileSdk 37). Spring motion is set per component with `spring(...)`.
  */
 @Composable
 fun BetarTheme(

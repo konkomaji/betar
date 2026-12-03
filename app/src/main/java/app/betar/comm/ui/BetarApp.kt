@@ -1,7 +1,16 @@
 package app.betar.comm.ui
 
 import android.content.Context
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -56,8 +65,8 @@ private fun markOnboardingDone(context: Context) {
 }
 
 /**
- * The real app. Gates on the onboarding flow once per install, then shows the four-destination
- * shell (Feed, Nearby, Chats, You), matching the locked Civic Calm design.
+ * The real app. Gates on the onboarding flow once per install, then shows the three-tab shell
+ * (Feed, Chats, You) from the 2026-12-04 redesign. Nearby opens from the signal ribbon.
  *
  * Pivoted 2026-11-01: no more emergency flow, no persistent SOS button. Board and Map are gone,
  * Feed takes Board's old tab slot in the bottom nav order so the shell is still four destinations
@@ -121,19 +130,45 @@ private fun MainExperience() {
         else -> MeshRibbonState.Looking
     }
 
+    // Nearby is not a tab any more (redesign 2026-12-04). It opens from the signal ribbon, on
+    // top of the current tab, and system back closes it.
+    var nearbyOpen by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = nearbyOpen) { nearbyOpen = false }
+
     BetarScaffold(
         current = current,
         ribbonState = ribbonState,
-        onDestinationSelected = { current = it },
+        onDestinationSelected = { nearbyOpen = false; current = it },
+        onOpenNearby = { nearbyOpen = true },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            when (current) {
-                BetarDestination.Feed -> FeedTab(app.feedMessenger, app.notesMessenger, app.relayBridge, app.ratingsMessenger)
-                BetarDestination.Nearby -> NearbyScreen()
-                BetarDestination.Chats -> ChatsTab()
-                BetarDestination.You -> YouTab()
+            if (nearbyOpen) {
+                NearbyOverlay(onClose = { nearbyOpen = false })
+            } else {
+                when (current) {
+                    BetarDestination.Feed -> FeedTab(app.feedMessenger, app.notesMessenger, app.relayBridge, app.ratingsMessenger)
+                    BetarDestination.Chats -> ChatsTab()
+                    BetarDestination.You -> YouTab()
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun NearbyOverlay(onClose: () -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextButton(onClick = onClose) { Text("Close") }
+            Spacer(Modifier.weight(1f))
+            Text("Nearby", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.width(72.dp))
+        }
+        NearbyScreen()
     }
 }
 
