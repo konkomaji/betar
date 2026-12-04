@@ -45,6 +45,7 @@ fun ChatsTab() {
         is ChatsRoute.DirectThread -> DirectConversationScreen(
             fingerprintHex = current.fingerprintHex,
             onBack = { route = ChatsRoute.List },
+            onVerify = { route = ChatsRoute.VerifyInPerson(current.fingerprintHex) },
         )
         is ChatsRoute.JoinChannelByName -> JoinChannelScreen(
             onJoined = { session -> route = ChatsRoute.ChannelThread(session.selectorHex) },

@@ -1,5 +1,7 @@
 package app.betar.comm.ui.screens.chats
 
+import app.betar.comm.ui.components.BetarTopBar
+
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.IconButton
@@ -11,32 +13,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 
-/** Matches every mockup in `design/Betar Chats and Onboarding.dc.html`'s `appBar(title, iconBtn('b','←'))`
- * pattern and the Workflow Map's global rule ("back is always the top left arrow"). Shared across
- * the Chats tab's sub-screens rather than duplicated per screen; [trailing] is for the rare screen
- * that needs something else in the bar too (e.g. [DirectConversationScreen]'s trust chip). */
+/** Back bar for every Chats sub-screen. Since the 2026-12-04 redesign it is a thin wrapper over
+ *  [BetarTopBar]: accent back chevron labelled "Chats", centred title, hairline under it.
+ *  [trailing] is for the rare screen that needs something else in the bar. */
 @Composable
 fun BackTopBar(
     title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    backLabel: String = "Chats",
     trailing: @Composable () -> Unit = {},
 ) {
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(onClick = onBack) {
-            Text("←", style = MaterialTheme.typography.headlineSmall)
-        }
-        Text(
-            title,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
-        )
-        trailing()
-    }
+    BetarTopBar(title = title, modifier = modifier, onBack = onBack, backLabel = backLabel) { trailing() }
 }
 
 /**

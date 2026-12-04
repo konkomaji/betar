@@ -105,7 +105,7 @@ fun ChannelConversationScreen(selectorHex: String, onBack: () -> Unit) {
     }
 
     Column(Modifier.fillMaxSize()) {
-        BackTopBar(session.label, onBack, modifier = Modifier.padding(12.dp))
+        BackTopBar(session.label, onBack)
         Text(
             stringResource(R.string.chats_open_channel_reminder),
             style = MaterialTheme.typography.labelMedium,

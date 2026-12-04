@@ -72,7 +72,7 @@ fun GroupConversationScreen(selectorHex: String, onBack: () -> Unit) {
     }
 
     Column(Modifier.fillMaxSize()) {
-        BackTopBar(session.label, onBack, modifier = Modifier.padding(12.dp))
+        BackTopBar(session.label, onBack)
         Text(
             stringResource(R.string.group_members_only_reminder),
             style = MaterialTheme.typography.labelMedium,
