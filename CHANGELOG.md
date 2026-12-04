@@ -11,31 +11,62 @@ in the Project Mesh repo for the full dated, narrative build log this file summa
 
 ## [Unreleased]
 
-Work after `0.2.0-prebeta`, not yet tagged or pushed. Work paused 2026-12-02 for a new pivot.
+Work after `0.2.0-prebeta`. Not tagged and not pushed yet.
+
+### Changed: redesign (2026-12-03 and 2026-12-04)
+- New design system. One accent colour (`#0A7A5A` light, `#3DD9A4` dark), light, dark and
+  high-contrast themes, and radii 8/14/18/22/28. This replaces Civic Calm.
+- The Geist variable font (SIL OFL 1.1) is bundled in the APK. The Licenses screen shows its
+  licence. Text sizes follow Instagram on Android. There is no in-app text-size setting.
+- Three tabs, Feed, Chats and You, in a full-width bottom bar with icons and labels. There is no
+  floating action button.
+- Nearby is no longer a tab. A signal pill at the top of each tab shows the mesh state and opens
+  Nearby. The old mesh ribbon is gone.
+- Feed redesigned with a shared component kit. Posts are rows, not cards. A post's ⋯ menu shows
+  "Add a note" first.
+- Chats list and direct thread redesigned.
+- You redesigned as grouped settings. One shared My code page shows your QR and ID. The QR uses
+  error correction H, because the Relay Dots logo sits at its centre.
+- The logo is now Relay Dots inside the app. The launcher icon still uses the old mark.
+- Caution banners are amber. Real errors stay red.
+- minSdk is now 31 (Android 12). It was 26. Every code path for older versions is removed.
+- Onboarding has four steps: intro, identity, permissions and battery guidance.
+
+### Removed (2026-12-03)
+- Bengali: `values-bn/`, the onboarding language picker and the You > Language screen. Betar
+  ships in English (US) only.
+- Voice notes: the recording UI stub, the `RECORD_AUDIO` permission, the microphone feature and
+  the microphone rows in onboarding and the permissions document. The send button is now
+  disabled when the draft is empty.
+- Unused strings and dead code.
 
 ### Added
 - MLS group management: remove a member, refresh your own keys (self-update), leave a group
   (local only), a Manage-group panel, and a "you may have lost access" banner (2026-11-27).
 - Onion-routing fallback wired into the app: `OnionService`, relay opt-in (off by default).
   Nothing sends through it yet (2026-11-27).
-- Onboarding now asks for location and the microphone, which it already listed (2026-12-02).
-- Permissions document lists the microphone (en, bn).
+- Onboarding asks for location, which it already listed (2026-12-02).
 
 ### Fixed (found on real phones, 2026-11-29 and 2026-12-02)
 - Crash on every launch after onboarding (`rememberSaveable` in FeedRoute).
 - Content drawn under the status and navigation bars; wrong status-bar icon colour.
 - Generated display names longer than 8 characters, which disabled the Continue button.
-- Onboarding restarted from the first screen after an app kill or a language change.
+- Onboarding restarted from the first screen after the app was killed.
 - Identity screen buttons pushed off-screen at large font sizes; the screen now scrolls.
 - "Picked for you" shown for an empty name; Skip saved an empty name instead of the picked one.
-- `RECORD_AUDIO` and `ACCESS_COARSE_LOCATION` were not declared.
+- `ACCESS_COARSE_LOCATION` was not declared.
 - Feed "Use my location" never prompted on Android 12+ (it asked for precise location alone).
 - Native library RELRO segment now 16 KB-aligned for Android 15+ 16 KB-page devices.
 
 ### Known issues
-- With only "Approximate" location granted, "Use my location" returns nothing. A fix is
-  committed but has not been compiled or tested.
-- Voice notes: the record gesture exists, the recording backend does not.
+- **The redesign has not run on a phone yet.** Every commit builds and passes `lintDebug`.
+- The QR with the logo at its centre has not been scan-tested.
+- Not restyled yet: group and channel threads, create group, join channel, the scan screen,
+  Nearby, onboarding, Appearance, Privacy and the document screens.
+- With only "Approximate" location granted, "Use my location" returned nothing. The fix now
+  compiles (2026-12-03) but has not run on a phone.
+- No message has been sent between two real phones yet.
+- No independent security audit.
 
 ## [0.2.0-prebeta] - 2026-11-01
 
