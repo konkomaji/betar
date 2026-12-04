@@ -85,7 +85,7 @@ class MeshRelayService : Service() {
             .setContentTitle(getString(R.string.mesh_relay_notification_title))
             .setContentText(getString(R.string.mesh_relay_notification_text))
             // Placeholder platform icon -- no custom notification icon asset exists yet.
-            .setSmallIcon(android.R.drawable.stat_sys_data_bluetooth)
+            .setSmallIcon(R.drawable.ic_relay_dots)
             .setContentIntent(openApp)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
