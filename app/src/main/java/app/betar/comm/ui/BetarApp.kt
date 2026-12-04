@@ -4,12 +4,7 @@ import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.TextButton
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -143,7 +138,7 @@ private fun MainExperience() {
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             if (nearbyOpen) {
-                NearbyOverlay(onClose = { nearbyOpen = false })
+                NearbyScreen(onClose = { nearbyOpen = false })
             } else {
                 when (current) {
                     BetarDestination.Feed -> FeedTab(app.feedMessenger, app.notesMessenger, app.relayBridge, app.ratingsMessenger)
@@ -152,23 +147,6 @@ private fun MainExperience() {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun NearbyOverlay(onClose: () -> Unit) {
-    Column(Modifier.fillMaxSize()) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            TextButton(onClick = onClose) { Text("Close") }
-            Spacer(Modifier.weight(1f))
-            Text("Nearby", style = MaterialTheme.typography.titleLarge)
-            Spacer(Modifier.weight(1f))
-            Spacer(Modifier.width(72.dp))
-        }
-        NearbyScreen()
     }
 }
 

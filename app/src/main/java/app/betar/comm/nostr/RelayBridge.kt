@@ -106,6 +106,9 @@ class RelayBridge(
     private val seenNostrIds = mutableSetOf<String>()
     private var connected = false
 
+    /** True while the bridge has a live connection to the relay pool. Read-only, for the Nearby screen. */
+    val isConnected: Boolean get() = connected
+
     private val pool = NostrRelayPool(onEvent = { _, event -> handleIncomingEvent(event) })
 
     /** Call periodically (same polling pattern as every other messenger in this codebase, e.g.
