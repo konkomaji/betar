@@ -372,7 +372,7 @@ private fun FeedListScreen(
             SheetGroup {
                 ListRow(
                     title = "Add a note",
-                    subtitle = "Add context readers can rate. It shows once people who usually disagree rate it helpful.",
+                    subtitle = "Add context with two sources. It shows on the post once readers rate it helpful.",
                     icon = Icons.Rounded.AddComment,
                     iconColor = MaterialTheme.colorScheme.primary,
                     chevron = true,
@@ -814,7 +814,7 @@ private fun AddNoteScreen(post: FeedPost, onSubmit: (String, String, String) -> 
                 Text(post.text, style = MaterialTheme.typography.bodySmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
             Text(
-                "A note needs two sources and a short explanation. It shows on the post once people who usually disagree rate it helpful. No moderator decides.",
+                "A note needs two sources and a short explanation. It shows on the post when 3 more readers rate it helpful than not helpful. No moderator decides.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

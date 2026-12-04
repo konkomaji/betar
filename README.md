@@ -1,11 +1,19 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+  <img src=".github/assets/banner-light.png" width="100%" alt="Betar (বেতার): social and chat that keeps working, no matter who tries to shut it off. Three phones show the Feed, a chat and the My code page.">
+</picture>
+
 # Betar
 
 **Social and chat that keeps working, no matter who tries to shut it off.**
 
 [![Status](https://img.shields.io/badge/status-pre--alpha-orange)](https://github.com/konkomaji/project-mesh/blob/main/docs/IMPLEMENTATION-STATUS.md)
-[![Android](https://img.shields.io/badge/Android-12%2B-lightgrey)](#building)
+[![Android](https://img.shields.io/badge/Android-12%2B-0A7A5A?logo=android&logoColor=white)](#building)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-0A7A5A?logo=kotlin&logoColor=white)](app/)
+[![Core](https://img.shields.io/badge/core-Rust%20%C2%B7%20Project%20Mesh-0A7A5A?logo=rust&logoColor=white)](https://github.com/konkomaji/project-mesh)
+[![Encryption](https://img.shields.io/badge/chat-end--to--end%20encrypted-0A7A5A)](https://github.com/konkomaji/project-mesh/blob/main/docs/CRYPTOGRAPHY.md)
 [![Code licence](https://img.shields.io/badge/code%20licence-AGPL--3.0--or--later-lightgrey)](LICENSE)
 
 **[Releases](https://github.com/konkomaji/betar/releases)** &middot; **[Changelog](CHANGELOG.md)** &middot; **[Protocol: Project Mesh](https://github.com/konkomaji/project-mesh)**
@@ -21,6 +29,11 @@ account and no phone number. Your phone talks directly to phones near it. When a
 reaches the internet, it carries posts out to public relays and brings new posts back.
 
 **Betar** (বেতার) is Bengali for radio. Literally it means *be-* (without) *tar* (wire).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/travel-dark.png">
+  <img src=".github/assets/travel-light.png" width="100%" alt="How a post travels: 1, you post and your phone signs it. 2, it hops phone to phone over Bluetooth and Wi-Fi Direct. 3, when any phone is online, it reaches open Nostr relays. 4, people far away read it and can add notes.">
+</picture>
 
 ## Why
 
@@ -79,10 +92,13 @@ The full design rules are in Project Mesh's
 [`DESIGN-BRIEF.md`](https://github.com/konkomaji/project-mesh/blob/main/docs/DESIGN-BRIEF.md),
 section 0.
 
-## Screenshots
+## Screens
 
-Screenshots will come after the redesign is tested on a phone. This README has no mock-ups on
-purpose.
+<img src=".github/assets/screens.png" width="100%" alt="Four phone screens: the Feed with a Community Note, the post menu with Add a note first, an end-to-end encrypted chat, and the My code page with a QR code.">
+
+These images come from the **design preview**, not from the app on a phone. The app follows this
+design. Some details in the preview are not built yet: repost, bookmarks, mute and block, the
+signal tip and disappearing messages. Real screenshots will replace these after the phone test.
 
 ## Built on Project Mesh
 
