@@ -58,7 +58,7 @@ Betar is pre-alpha. The status column says how far each feature is verified.
 | **Relay bridge** | Bridges posts to and from Nostr relays when any phone in range is online. | Built. Not yet tested on a phone. |
 | **Onion routing** | A fallback path only, not the default. Relaying for others is off by default. | Wired in. Nothing sends through it yet. |
 | **Identity** | A keypair made on your phone. A short ID (for example `#K7Q2XA`) is its fingerprint. One shared My code page shows your QR. | Built. The ID was tested on real phones. The new My code page was not. |
-| **Panic wipe** | Erases local data and retires your ID. | Built. |
+| **Panic wipe** | Erases local data and retires your ID. | Not built yet. The Privacy screen says so. Uninstalling Betar removes its data from the phone. |
 
 **Not in Betar:** voice notes, language selection and continuous live location. Betar ships in
 English (US) only.
@@ -68,8 +68,8 @@ English (US) only.
 - The 2026-12-03/04 redesign has **not been tested on a phone yet**. It builds and passes lint.
 - No message has been sent between two real phones yet.
 - There has been **no independent security audit**.
-- Some screens still use the old design: group and channel threads, Nearby, onboarding and the
-  settings detail screens.
+- Every screen now uses the new design. The screens restyled on 2026-12-04 have not been on a
+  phone yet either.
 - iOS comes later. LoRa radio support is Phase 3 planning.
 
 Do not rely on Betar for anything where a failure could put you at risk.

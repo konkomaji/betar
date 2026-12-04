@@ -13,6 +13,20 @@ in the Project Mesh repo for the full dated, narrative build log this file summa
 
 Work after `0.2.0-prebeta`. Not tagged yet.
 
+### Changed: the rest of the screens (2026-12-04)
+- Group and channel threads use the new header, bubbles and composer. Your own posts sit on the
+  right. Group tools moved to a Group info screen.
+- Private group has a new Join with invite mode. Joining from an invite had no screen before.
+- Join a channel, Scan a code, Verify, the New chat sheet, Nearby (now called Your signal),
+  onboarding, Appearance, Privacy and the documents are restyled.
+- Onboarding starts with one Welcome screen instead of a three-panel pager.
+
+### Fixed
+- The Privacy screen ran a hold-to-erase gesture and then said "Everything is gone". No erase
+  exists yet, so nothing was erased. Wipe and the decoy passphrase now say "Not built yet".
+- The privacy document left out the Blossom image server. Full-size photos go there.
+- The Add a note text now states the real rule: 3 more helpful ratings than not helpful.
+
 ### Removed: website (2026-12-04)
 - GitHub Pages for this repo is turned off. The site at `konkomaji.github.io/betar` is gone.
 - The website files in `docs/` are deleted: the five HTML pages, `llms.txt`, `robots.txt`,
