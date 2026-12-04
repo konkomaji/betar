@@ -31,8 +31,9 @@ import app.betar.comm.ui.theme.BetarColors
 /**
  * Privacy (redesign 2026-12-04, preview `privacy`): grouped settings for this phone.
  *
- * **Real gaps, stated plainly:** there is no erase-everything implementation (nothing calls into
- * the key stores or message stores to delete them) and no decoy passphrase in the backend. The
+ * **Real gaps, stated plainly:** the core has `DurableStore::wipe` and Argon2id passphrase
+ * derivation for a decoy store, but they are not exported over UniFFI and nothing in the app
+ * calls them or deletes the Keystore keys. So there is no working erase and no decoy here yet. The
  * old screen ran a working hold-to-erase gesture and then said "Everything is gone", which was
  * false. Both rows now say "Not built yet" and do nothing until the real primitives exist.
  */

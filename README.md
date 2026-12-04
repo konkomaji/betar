@@ -58,7 +58,7 @@ Betar is pre-alpha. The status column says how far each feature is verified.
 | **Relay bridge** | Bridges posts to and from Nostr relays when any phone in range is online. | Built. Not yet tested on a phone. |
 | **Onion routing** | A fallback path only, not the default. Relaying for others is off by default. | Wired in. Nothing sends through it yet. |
 | **Identity** | A keypair made on your phone. A short ID (for example `#K7Q2XA`) is its fingerprint. One shared My code page shows your QR. | Built. The ID was tested on real phones. The new My code page was not. |
-| **Panic wipe** | Erases local data and retires your ID. | Not built yet. The Privacy screen says so. Uninstalling Betar removes its data from the phone. |
+| **Panic wipe** | Erases local data and retires your ID. | The core can wipe its store. The app does not call it yet, so the Privacy screen says Not built yet. |
 
 **Not in Betar:** voice notes, language selection and continuous live location. Betar ships in
 English (US) only.

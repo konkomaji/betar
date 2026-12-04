@@ -22,8 +22,9 @@ Work after `0.2.0-prebeta`. Not tagged yet.
 - Onboarding starts with one Welcome screen instead of a three-panel pager.
 
 ### Fixed
-- The Privacy screen ran a hold-to-erase gesture and then said "Everything is gone". No erase
-  exists yet, so nothing was erased. Wipe and the decoy passphrase now say "Not built yet".
+- The Privacy screen ran a hold-to-erase gesture and then said "Everything is gone". The app
+  never called the core's wipe, so nothing was erased. Wipe and the decoy passphrase now say
+  "Not built yet" until the app is wired to the core's wipe and passphrase functions.
 - The privacy document left out the Blossom image server. Full-size photos go there.
 - The Add a note text now states the real rule: 3 more helpful ratings than not helpful.
 
