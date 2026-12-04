@@ -298,51 +298,7 @@ fun VerifyInPersonScreen(fingerprintHex: String, onConfirmed: () -> Unit, onNotN
  */
 @Composable
 fun ShowMyCodeScreen(onBack: () -> Unit) {
-    val app = LocalContext.current.applicationContext as MeshApplication
-    val fingerprintHex = remember { app.identity.fingerprintHex() }
-    val qrBitmap = remember { generateQrBitmap(fingerprintHex, sizePx = 512) }
-    val sixDigit = remember { SafetyCode.sixDigitCode(fingerprintHex) }
-    val emoji = remember { SafetyCode.threeEmoji(fingerprintHex) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        BackTopBar(stringResource(R.string.chats_show_my_code_title), onBack)
-        Text(
-            stringResource(R.string.chats_show_my_code_instruction),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-        )
-        Image(
-            bitmap = qrBitmap,
-            contentDescription = stringResource(R.string.chats_verify_qr_description),
-            modifier = Modifier
-                .size(260.dp)
-                .clip(MaterialTheme.shapes.extraLarge)
-                .background(Color.White)
-                .padding(16.dp),
-        )
-        Text(
-            sixDigit,
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.primary,
-        )
-        Text(
-            emoji.joinToString("  "),
-            style = MaterialTheme.typography.displayMedium,
-            modifier = Modifier.semantics {
-                contentDescription = "Your three: ${emoji.joinToString(", ")}"
-            },
-        )
-        Text(
-            stringResource(R.string.chats_show_my_code_reason),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
+    // One My code page for the whole app (redesign 2026-12-04); this entry point is kept so the
+    // scan flow's route stays the same.
+    app.betar.comm.ui.screens.you.MyCodeScreen(onBack = onBack, backLabel = "Scan")
 }

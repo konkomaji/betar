@@ -7,6 +7,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.DecodeHintType
+import com.google.zxing.EncodeHintType
+import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import com.google.zxing.MultiFormatReader
 import com.google.zxing.NotFoundException
 import com.google.zxing.PlanarYUVLuminanceSource
@@ -20,10 +22,17 @@ import java.util.concurrent.atomic.AtomicBoolean
  * distribution goal (docs/DISTRIBUTION.md) -- see build.gradle.kts's comment on the same choice.
  */
 
-/** Renders [text] (a contact's 64-hex-character fingerprint) as a black-on-white QR bitmap. */
+/** Renders [text] (a contact's 64-hex-character fingerprint) as a black-on-white QR bitmap.
+ *  Error correction is H (about 30% of modules recoverable) because the My code page draws the
+ *  Relay Dots mark over the centre (about 7% of the area); a 1-module quiet zone keeps the code
+ *  large inside its white card. */
 fun generateQrBitmap(text: String, sizePx: Int = 512): ImageBitmap {
     val writer = QRCodeWriter()
-    val matrix = writer.encode(text, com.google.zxing.BarcodeFormat.QR_CODE, sizePx, sizePx)
+    val hints = mapOf(
+        EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.H,
+        EncodeHintType.MARGIN to 1,
+    )
+    val matrix = writer.encode(text, com.google.zxing.BarcodeFormat.QR_CODE, sizePx, sizePx, hints)
     val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.RGB_565)
     for (x in 0 until sizePx) {
         for (y in 0 until sizePx) {

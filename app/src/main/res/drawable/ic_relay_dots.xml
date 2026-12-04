@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Relay Dots, the Betar mark (DESIGN-PHILOSOPHY.md section 7): three phones, each passes the
+     signal one hop on. Same geometry as the design preview, already shifted up 8 units. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:pathData="M20,50 Q35,22 50,50 M50,50 Q65,22 80,50"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M13,58a7,7 0 1,0 14,0a7,7 0 1,0 -14,0 M43,58a7,7 0 1,0 14,0a7,7 0 1,0 -14,0 M73,58a7,7 0 1,0 14,0a7,7 0 1,0 -14,0" />
+</vector>

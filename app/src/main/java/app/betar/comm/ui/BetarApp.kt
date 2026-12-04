@@ -172,7 +172,7 @@ private fun NearbyOverlay(onClose: () -> Unit) {
     }
 }
 
-private enum class YouRoute { Home, Appearance, Privacy, Documents, DocDetail }
+private enum class YouRoute { Home, MyCode, Appearance, Privacy, Documents, DocDetail }
 private enum class DocRoute { Privacy, Terms, Safety, Permissions, Licenses, About, Guide }
 
 @Composable
@@ -182,20 +182,16 @@ private fun YouTab() {
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    fun backBar(title: String, onBack: () -> Unit, content: @Composable () -> Unit) {
+    fun backBar(title: String, onBack: () -> Unit, backLabel: String = "You", content: @Composable () -> Unit) {
         androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
-            TopAppBar(
-                title = { Text(title) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        // Plain glyph rather than a material-icons dependency this module
-                        // doesn't otherwise pull in.
-                        Text("←", style = MaterialTheme.typography.titleLarge)
-                    }
-                },
-            )
+            app.betar.comm.ui.components.BetarTopBar(title = title, onBack = onBack, backLabel = backLabel)
             content()
         }
+    }
+
+    // System back walks up one level: a document goes back to the list, anything else to You.
+    BackHandler(enabled = route != YouRoute.Home) {
+        if (route == YouRoute.Documents && docRoute != null) docRoute = null else route = YouRoute.Home
     }
 
     when (route) {
@@ -203,7 +199,9 @@ private fun YouTab() {
             onOpenAppearance = { route = YouRoute.Appearance },
             onOpenPrivacy = { route = YouRoute.Privacy },
             onOpenDocuments = { route = YouRoute.Documents },
+            onOpenMyCode = { route = YouRoute.MyCode },
         )
+        YouRoute.MyCode -> app.betar.comm.ui.screens.you.MyCodeScreen(onBack = { route = YouRoute.Home })
         YouRoute.Appearance -> backBar("Appearance", { route = YouRoute.Home }) { AppearanceScreen() }
         YouRoute.Privacy -> backBar("Privacy", { route = YouRoute.Home }) { PrivacyScreen() }
         YouRoute.Documents -> if (docRoute == null) {
@@ -219,7 +217,7 @@ private fun YouTab() {
                 )
             }
         } else {
-            backBar("Document", { docRoute = null }) {
+            backBar("Document", { docRoute = null }, backLabel = "Legal") {
                 when (docRoute) {
                     DocRoute.Privacy -> PrivacyDocumentScreen()
                     DocRoute.Terms -> TermsDocumentScreen()
