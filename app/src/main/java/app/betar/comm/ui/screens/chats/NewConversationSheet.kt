@@ -1,23 +1,29 @@
 package app.betar.comm.ui.screens.chats
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.GroupAdd
+import androidx.compose.material.icons.rounded.QrCodeScanner
+import androidx.compose.material.icons.rounded.Tag
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import app.betar.comm.R
-import app.betar.comm.ui.components.CategoryTile
-import app.betar.comm.ui.theme.BetarPolygonShapes
+import app.betar.comm.ui.components.BetarSheet
+import app.betar.comm.ui.components.CircleIconButton
+import app.betar.comm.ui.components.ListRow
+import app.betar.comm.ui.components.SheetGroup
+import app.betar.comm.ui.theme.BetarColors
 
-/** DESIGN-BRIEF.md §9 screen 8: "New conversation FAB menu: scan a code, join a group by name,
- * start a private group." Each path labelled, per §5.2's "every icon has a spoken label." */
-@OptIn(ExperimentalMaterial3Api::class)
+/** New chat sheet (redesign 2026-12-04, preview `newchat`): scan a code, start or join a private
+ *  group, join a channel. Each row has a spoken label and a one-line reason. */
 @Composable
 fun NewConversationSheet(
     onDismiss: () -> Unit,
@@ -25,37 +31,39 @@ fun NewConversationSheet(
     onJoinChannelByName: () -> Unit,
     onCreateGroup: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+    BetarSheet(onDismiss = onDismiss) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 24.dp, end = 12.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(stringResource(R.string.chats_new_conversation_title), style = androidx.compose.material3.MaterialTheme.typography.titleLarge)
-            androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                CategoryTile(
-                    label = stringResource(R.string.chats_new_scan_code),
-                    shape = BetarPolygonShapes.cookie9,
-                    selected = false,
-                    available = true,
-                    onClick = { onDismiss(); onScanCode() },
-                )
-                CategoryTile(
-                    label = stringResource(R.string.chats_new_join_channel),
-                    shape = BetarPolygonShapes.hexagon,
-                    selected = false,
-                    available = true,
-                    onClick = { onDismiss(); onJoinChannelByName() },
-                )
-                CategoryTile(
-                    label = stringResource(R.string.chats_new_create_group),
-                    shape = BetarPolygonShapes.clover4,
-                    selected = false,
-                    available = true,
-                    onClick = { onDismiss(); onCreateGroup() },
-                )
-            }
+            Text("New chat", style = MaterialTheme.typography.headlineSmall)
+            CircleIconButton(Icons.Rounded.Close, "Close", onDismiss)
+        }
+        SheetGroup {
+            ListRow(
+                "Scan a code",
+                subtitle = "Add someone standing next to you",
+                icon = Icons.Rounded.QrCodeScanner,
+                iconColor = MaterialTheme.colorScheme.primary,
+                divider = true,
+                onClick = { onDismiss(); onScanCode() },
+            )
+            ListRow(
+                "Private group",
+                subtitle = "Start one, or join with an invite",
+                icon = Icons.Rounded.GroupAdd,
+                iconColor = Color(0xFF5856D6),
+                divider = true,
+                onClick = { onDismiss(); onCreateGroup() },
+            )
+            ListRow(
+                "Join a channel",
+                subtitle = "Open to anyone with the passphrase",
+                icon = Icons.Rounded.Tag,
+                iconColor = BetarColors.extended.relay,
+                onClick = { onDismiss(); onJoinChannelByName() },
+            )
         }
     }
 }
