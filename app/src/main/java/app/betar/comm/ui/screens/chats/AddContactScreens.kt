@@ -1,5 +1,6 @@
 package app.betar.comm.ui.screens.chats
 
+import app.betar.comm.ui.theme.BetarColors
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.result.contract.ActivityResultContracts
@@ -135,13 +136,13 @@ fun ScanCodeScreen(onManualAdd: (Contact) -> Unit, onShowMyCode: () -> Unit, onB
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(MaterialTheme.shapes.medium)
-                    .background(MaterialTheme.colorScheme.errorContainer)
+                    .background(BetarColors.extended.warningContainer)
                     .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     stringResource(R.string.chats_scan_camera_denied),
-                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -268,15 +269,15 @@ fun VerifyInPersonScreen(fingerprintHex: String, onConfirmed: () -> Unit, onNotN
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.errorContainer)
+                .background(BetarColors.extended.warningContainer)
                 .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(20.dp).clip(BetarPolygonShapes.diamond).background(MaterialTheme.colorScheme.error))
+            Box(Modifier.size(20.dp).clip(BetarPolygonShapes.diamond).background(BetarColors.extended.warning))
             Spacer(Modifier.size(10.dp))
             Text(
                 stringResource(R.string.chats_verify_mismatch_warning),
-                color = MaterialTheme.colorScheme.onErrorContainer,
+                color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.bodyMedium,
             )
         }

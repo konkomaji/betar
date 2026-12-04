@@ -40,7 +40,7 @@ private fun specFor(state: TrustState): TrustChipSpec {
     val extended = BetarColors.extended
     return when (state) {
         TrustState.MetInPerson -> TrustChipSpec(extended.connectedContainer, extended.onConnectedContainer, extended.connected, BetarPolygonShapes.hexagon, "Met in person")
-        TrustState.NotMetYet -> TrustChipSpec(colors.errorContainer, colors.onErrorContainer, colors.error, BetarPolygonShapes.diamond, "Not met yet")
+        TrustState.NotMetYet -> TrustChipSpec(BetarColors.extended.warningContainer, colors.onSurface, BetarColors.extended.warning, BetarPolygonShapes.diamond, "Not met yet")
     }
 }
 

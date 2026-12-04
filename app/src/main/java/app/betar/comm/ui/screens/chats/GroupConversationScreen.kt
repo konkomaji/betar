@@ -1,5 +1,6 @@
 package app.betar.comm.ui.screens.chats
 
+import app.betar.comm.ui.theme.BetarColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -86,10 +87,10 @@ fun GroupConversationScreen(selectorHex: String, onBack: () -> Unit) {
             Text(
                 stringResource(R.string.group_lost_access_banner),
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onErrorContainer,
+                color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.errorContainer)
+                    .background(BetarColors.extended.warningContainer)
                     .padding(10.dp),
             )
         }

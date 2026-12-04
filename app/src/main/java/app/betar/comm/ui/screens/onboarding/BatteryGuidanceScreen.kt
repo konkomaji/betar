@@ -1,5 +1,6 @@
 package app.betar.comm.ui.screens.onboarding
 
+import app.betar.comm.ui.theme.BetarColors
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -45,12 +46,12 @@ fun BatteryGuidanceScreen(onDone: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(MaterialTheme.shapes.large)
-                .background(MaterialTheme.colorScheme.errorContainer)
+                .background(BetarColors.extended.warningContainer)
                 .padding(16.dp),
         ) {
-            Box(Modifier.size(24.dp).clip(BetarPolygonShapes.diamond).background(MaterialTheme.colorScheme.error))
+            Box(Modifier.size(24.dp).clip(BetarPolygonShapes.diamond).background(BetarColors.extended.warning))
             androidx.compose.foundation.layout.Spacer(Modifier.size(12.dp))
-            Text(stringResource(R.string.onboarding_battery_warning), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onErrorContainer)
+            Text(stringResource(R.string.onboarding_battery_warning), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
         }
         androidx.compose.foundation.layout.Spacer(Modifier.height(20.dp))
 

@@ -1,5 +1,6 @@
 package app.betar.comm.ui.screens.chats
 
+import app.betar.comm.ui.theme.BetarColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -56,20 +57,20 @@ fun JoinChannelScreen(onJoined: (ChannelSession) -> Unit, onBack: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(MaterialTheme.shapes.large)
-                .background(MaterialTheme.colorScheme.errorContainer)
+                .background(BetarColors.extended.warningContainer)
                 .padding(18.dp),
         ) {
-            Box(Modifier.size(24.dp).clip(BetarPolygonShapes.diamond).background(MaterialTheme.colorScheme.error))
+            Box(Modifier.size(24.dp).clip(BetarPolygonShapes.diamond).background(BetarColors.extended.warning))
             androidx.compose.foundation.layout.Spacer(Modifier.size(12.dp))
             Column {
                 Text(
                     stringResource(R.string.chats_join_channel_warning_title),
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
                     stringResource(R.string.chats_join_channel_warning_body),
-                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
