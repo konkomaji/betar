@@ -1,14 +1,14 @@
 <div align="center">
-<img src="docs/assets/betar-banner.png" width="100%" alt="Betar: social and chat that keeps working, no matter who tries to shut it off.">
 
 # Betar
 
 **Social and chat that keeps working, no matter who tries to shut it off.**
 
-[![Status](https://img.shields.io/badge/status-pre--beta-orange)](https://github.com/konkomaji/project-mesh/blob/main/docs/IMPLEMENTATION-STATUS.md)
+[![Status](https://img.shields.io/badge/status-pre--alpha-orange)](https://github.com/konkomaji/project-mesh/blob/main/docs/IMPLEMENTATION-STATUS.md)
+[![Android](https://img.shields.io/badge/Android-12%2B-lightgrey)](#building)
 [![Code licence](https://img.shields.io/badge/code%20licence-AGPL--3.0--or--later-lightgrey)](LICENSE)
 
-**[Get it on F-Droid](https://f-droid.org/)** &middot; **[Download the APK](https://github.com/konkomaji/betar/releases)** &middot; **[betar's website](https://konkomaji.github.io/betar/)** &middot; **[Changelog](CHANGELOG.md)**
+**[Website](https://konkomaji.github.io/betar/)** &middot; **[Releases](https://github.com/konkomaji/betar/releases)** &middot; **[Changelog](CHANGELOG.md)** &middot; **[Protocol: Project Mesh](https://github.com/konkomaji/project-mesh)**
 
 **Developed by [Konko Maji](https://konkomaji.com/)**
 
@@ -16,87 +16,159 @@
 
 ---
 
-I named this app Betar for a reason, and I want that reason on the first page, not buried
-in a design document. **Betar** (বেতার) is Bengali for wireless, literally *be-* (without)
-*tar* (wire). The mark above is the same idea drawn as a logo: a solid field with a wire
-cut out of it, present only as its own absence. The name and the mark both say the same
-thing the whole app is built around: nothing routes through a wire anyone else controls.
+Betar is a censorship-resistant social platform with chat, for Android. There is no server, no
+account and no phone number. Your phone talks directly to phones near it. When any phone nearby
+reaches the internet, it carries posts out to public relays and brings new posts back.
 
-I built Betar because real governments ban real apps and shut down real networks, not as
-a hypothetical. In 2026 alone: Iran had an 88-day nationwide internet shutdown, the longest
-on record. France's prime minister asked the country's four mobile carriers to be ready to
-block four social platforms for several hours. India ordered GitHub to restrict access to
-three Bitchat repositories, citing its anonymous, decentralized design as a problem rather
-than a feature. A platform that depends on a server can be subpoenaed, throttled, or shut
-off. Betar has none, so there is nothing to subpoena, throttle, or shut off.
+**Betar** (বেতার) is Bengali for radio. Literally it means *be-* (without) *tar* (wire).
 
-## What it does
+## Why
 
-- **Feed.** Posts live in location-scoped rooms (geohash-based, block to country precision),
-  not one global timeline. Reverse-chronological only, nothing ranked by an algorithm.
-- **Chat.** Direct messages, groups, and passphrase-protected channels, all end-to-end
-  encrypted (Noise, X3DH, post-quantum PQXDH for first contact, MLS for groups).
-- **Fact-check, without a moderator.** Anyone can attach a Community Note to a post. A
-  public, shared scoring method decides which notes surface, not a person or a company.
-- **Works over Bluetooth and Wi-Fi Direct first.** No internet needed for anyone nearby.
-  The moment any one device nearby reaches the internet, even briefly, it bridges local
-  content to the open Nostr relay network and back, so reach isn't capped by radio range.
-- **No phone number, no email, no account to ban.** Your identity is a keypair generated
-  on your own device. A short ID (for example `A3F9K2`) is a fingerprint of that key, not
-  a separately issued number. Panic wipe and reinstalling both retire it completely and
-  start over with a new one.
+A platform that depends on a server can be subpoenaed, throttled or shut off. In 2026, Iran had
+an 88-day national internet shutdown. France's government asked its mobile carriers to be ready
+to block four social platforms. India ordered GitHub to restrict three repositories of Bitchat,
+a Bluetooth-mesh messenger. Betar has no server, so there is no single thing to shut off.
 
-Full feature list and the reasoning behind each decision: [Project Mesh's
-`FEATURES.md`](https://github.com/konkomaji/project-mesh/blob/main/docs/FEATURES.md).
+## Features
+
+Betar is pre-alpha. The status column says how far each feature is verified.
+
+| Feature | What it does | Status |
+|---|---|---|
+| **Feed** | Posts live in location rooms: block, city, region or country. Newest first. There is no ranking algorithm. Posts are public and signed. | Built. Not yet tested between two phones. |
+| **Images in posts** | A small thumbnail travels over the mesh. The full image goes to a blob server when a relay is reachable. | Built. Not yet tested between two phones. |
+| **1:1 chat** | End-to-end encrypted: Noise, Double Ratchet, and post-quantum PQXDH for first contact. One-shot location share. | Built. Earlier versions tested on an emulator. Not yet tested between two phones. |
+| **Group chat** | MLS groups (RFC 9420). Add and remove members, refresh keys, leave. | Built. Not yet tested between two phones. |
+| **Channels** | Rooms that open with a shared passphrase. A channel is only as private as its passphrase. | Built. Earlier versions tested on an emulator. |
+| **Community Notes** | Anyone can add a note with two source links. A public, deterministic score decides which notes show. A post's ⋯ menu shows "Add a note" first. | Built. Not yet tested between two phones. |
+| **Phone to phone** | Bluetooth LE mesh (multi-hop, store-carry-forward) and Wi-Fi Direct. | Built. One Bluetooth link seen between two real phones. |
+| **Relay bridge** | Bridges posts to and from Nostr relays when any phone in range is online. | Built. Not yet tested on a phone. |
+| **Onion routing** | A fallback path only, not the default. Relaying for others is off by default. | Wired in. Nothing sends through it yet. |
+| **Identity** | A keypair made on your phone. A short ID (for example `#K7Q2XA`) is its fingerprint. One shared My code page shows your QR. | Built. The ID was tested on real phones. The new My code page was not. |
+| **Panic wipe** | Erases local data and retires your ID. | Built. |
+
+**Not in Betar:** voice notes, language selection and continuous live location. Betar ships in
+English (US) only.
+
+**Not done yet:**
+
+- The 2026-12-03/04 redesign has **not been tested on a phone yet**. It builds and passes lint.
+- No message has been sent between two real phones yet.
+- There has been **no independent security audit**.
+- Some screens still use the old design: group and channel threads, Nearby, onboarding and the
+  settings detail screens.
+- The launcher icon still uses the old logo. The new Relay Dots logo is only inside the app.
+- iOS comes later. LoRa radio support is Phase 3 planning.
+
+Do not rely on Betar for anything where a failure could put you at risk.
+
+## Design
+
+The app was redesigned on 2026-12-03 and 2026-12-04:
+
+- Three tabs, **Feed, Chats and You**, in a full-width bottom bar. There is no floating button.
+- **Nearby** opens from a signal pill at the top of each tab. The pill shows the mesh state.
+- The **Relay Dots** logo: three dots (phones) and two arcs. The signal hops from dot to dot, and
+  no dot is the centre.
+- The **Geist** font (SIL OFL 1.1) is bundled. Text sizes follow the system font size. There is
+  no in-app text-size setting.
+- One green accent (`#0A7A5A` light, `#3DD9A4` dark). Caution messages are amber. Real errors are
+  red.
+- Calm by design: no like counts, no streaks, no "For You" sort.
+
+The full design rules are in Project Mesh's
+[`DESIGN-BRIEF.md`](https://github.com/konkomaji/project-mesh/blob/main/docs/DESIGN-BRIEF.md),
+section 0.
+
+## Screenshots
+
+Screenshots will come after the redesign is tested on a phone. This README has no mock-ups on
+purpose.
 
 ## Built on Project Mesh
 
-Betar is the reference application. The protocol, the cryptography, and the Rust core
-(`core/` here, a git submodule) live in
-**[Project Mesh](https://github.com/konkomaji/project-mesh)**, one canonical protocol
-implementation, so any other app that wants to build on this can depend on the same
-core instead of a fork of this one. Read the
-[whitepaper](https://github.com/konkomaji/project-mesh/blob/main/WHITEPAPER.md) or the
-[threat model](https://github.com/konkomaji/project-mesh/blob/main/docs/THREAT-MODEL.md)
-for what this does and does not claim.
+Betar is the Android app. The protocol, the cryptography and the Rust core are
+**[Project Mesh](https://github.com/konkomaji/project-mesh)**. This repo includes Project Mesh as
+a git submodule at `core/`. Report protocol or cryptography issues there.
 
-## Status
+Read the [whitepaper](https://github.com/konkomaji/project-mesh/blob/main/WHITEPAPER.md) and the
+[threat model](https://github.com/konkomaji/project-mesh/blob/main/docs/THREAT-MODEL.md) to see
+what Betar does and does not claim.
 
-**Pre-alpha.** Debug-signed and release-signed builds both exist (see
-[Releases](https://github.com/konkomaji/betar/releases)), but there has been no
-independent security audit yet and no two-device hardware verification. Don't rely on
-this for anything real yet.
+## Get the app
 
-## Why F-Droid first
+There is no current release of the redesigned app. The older `v0.1.x-prealpha` APKs are on the
+[Releases](https://github.com/konkomaji/betar/releases) page. They predate the 2026-10-31 pivot
+and do not have the features above.
 
-App stores are themselves a chokepoint. Bitchat, the app that inspired Betar, was pulled
-from Google Play and the App Store in India on 2026-10-03, and from Apple's China App
-Store in April 2026. Betar ships on F-Droid and as a direct APK download first. A store
-listing may exist later as a convenience, never as the only way to get the app.
-
-## Getting the code
-
-`core/` is a git submodule pointing at Project Mesh:
-
-```sh
-git clone --recurse-submodules https://github.com/konkomaji/betar.git
-```
-
-or, if already cloned:
-
-```sh
-git submodule update --init
-```
+Betar will ship through F-Droid and direct APK download first. An app store can remove an app on
+request. A direct APK cannot be pulled back the same way. Betar is not on F-Droid yet.
 
 ## Building
 
-Requires the Rust core cross-compiled first, see
-[`app/src/main/jniLibs/README.md`](app/src/main/jniLibs/README.md). Then:
+### Requirements
 
-```sh
-./gradlew assembleDebug
-```
+- Android 12 (API 31) or later on the phone. The app targets and compiles against API 35.
+- JDK 17.
+- Android SDK with platform 35, and NDK r27c (`27.2.12479018`).
+- Rust through `rustup`. The submodule's `rust-toolchain.toml` pins Rust 1.96.0.
+- [`cargo-ndk`](https://github.com/bbqsrc/cargo-ndk) (tested with 4.1.2).
 
-## License
+### Steps
 
-AGPL-3.0-or-later, see [`LICENSE`](LICENSE).
+1. Clone with the submodule:
+
+   ```sh
+   git clone --recurse-submodules https://github.com/konkomaji/betar.git
+   cd betar
+   ```
+
+   If you already cloned it, run `git submodule update --init`.
+
+2. Tell Gradle where the Android SDK is. Create `local.properties` with
+   `sdk.dir=/path/to/Android/Sdk`. Use forward slashes, also on Windows.
+
+3. Set `ANDROID_NDK_HOME` to the NDK r27c folder.
+
+4. Build the Rust core for Android. Run this in `core/`, so that the pinned toolchain gets the
+   targets:
+
+   ```sh
+   cd core
+   rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+   cargo ndk -o ../app/src/main/jniLibs \
+     -t arm64-v8a -t armeabi-v7a -t x86_64 \
+     build --release -p mesh-core
+   cd ..
+   ```
+
+   The libraries are not committed. See
+   [`app/src/main/jniLibs/README.md`](app/src/main/jniLibs/README.md) for the 16 KB page
+   alignment check and how to confirm the copied `.so` files are not empty.
+
+5. Build the app and run lint:
+
+   ```sh
+   ./gradlew assembleDebug
+   ./gradlew lintDebug
+   ```
+
+   The debug APK is in `app/build/outputs/apk/debug/`.
+
+The Kotlin bindings for the core are committed at
+`app/src/main/java/uniffi/mesh_core/mesh_core.kt`. If you change `core/`, regenerate them with
+the steps in the [Project Mesh README](https://github.com/konkomaji/project-mesh#building-and-testing-the-core).
+
+Release builds need a signing key in `keystore.properties`. That file is not in the repo.
+
+## Contributing and security
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Report security issues privately, as
+[`SECURITY.md`](SECURITY.md) explains.
+
+## Licence
+
+Code: [AGPL-3.0-or-later](LICENSE). The bundled Geist font is under the SIL Open Font License
+1.1.
+
+**Developed by [Konko Maji](https://konkomaji.com/)**
