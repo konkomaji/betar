@@ -1,22 +1,16 @@
 package app.betar.comm.ui.screens.onboarding
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,11 +19,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import app.betar.comm.MeshApplication
-import app.betar.comm.ui.theme.BetarPolygonShapes
+import app.betar.comm.ui.components.BetarButton
+import app.betar.comm.ui.components.Identicon
+import app.betar.comm.ui.screens.chats.BetarField
+import app.betar.comm.ui.screens.chats.InlineNotice
+import app.betar.comm.ui.theme.BetarMono
 
 /**
  * Renamed 2026-11-01 from `NicknameScreen.kt` for the pivot's identity system. Shows the real
@@ -46,129 +43,63 @@ import app.betar.comm.ui.theme.BetarPolygonShapes
 fun IdentityScreen(onDone: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext as MeshApplication
-    val shortId = remember { IdentityStore.shortIdFrom(app.identity.fingerprintHex()) }
-    // The name loadOrGenerate returns on first show. Kept separately so the hint under the field
-    // only says "Picked for you" while the field still holds that name (it used to say so even
-    // with the field emptied, found on-device 2026-11-29), and so Skip can save it.
+    val fingerprintHex = remember { app.identity.fingerprintHex() }
+    val shortId = remember { IdentityStore.shortIdFrom(fingerprintHex) }
+    // The name loadOrGenerate returns on first show. The helper says "Picked for you" only while
+    // the field still holds it (it said so with the field emptied before, found on-device
+    // 2026-11-29).
     val picked = remember { IdentityStore.loadOrGenerate(context) }
     var username by remember { mutableStateOf(picked) }
     val usernameValid = remember(username) { IdentityStore.isValidUsername(username) }
 
-    // Scrollable body, buttons pinned below it. With one fixed Column the buttons were squashed
-    // off-screen at the Pixel 6a's 1.15 font scale (found on-device 2026-11-29). MainActivity's
-    // safeDrawingPadding already keeps this above the nav bar and the keyboard.
-    Column(Modifier.fillMaxSize().padding(20.dp)) {
+    // Scrollable body, button pinned below it, so large font scales do not push it off screen
+    // (found on the Pixel 6a at 1.15, 2026-11-29).
+    Column(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 16.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Text("Your ID", style = MaterialTheme.typography.headlineMedium)
-            androidx.compose.foundation.layout.Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(12.dp))
+            Text("This is you", style = MaterialTheme.typography.headlineLarge)
+            Spacer(Modifier.height(8.dp))
             Text(
-                "Generated just now from your device's own key. It is permanent on this device, and it is not tied to your name, phone number or email.",
+                "Betar made a key on this phone. Your ID comes from it and never changes.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            androidx.compose.foundation.layout.Spacer(Modifier.height(18.dp))
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(76.dp)
-                    .clip(MaterialTheme.shapes.large)
-                    .background(MaterialTheme.colorScheme.secondaryContainer),
-                contentAlignment = Alignment.Center,
+            Column(
+                Modifier.fillMaxWidth().padding(vertical = 28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(
-                    shortId,
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                )
+                Identicon(fingerprintHex, 104.dp)
+                Spacer(Modifier.height(12.dp))
+                Text("#$shortId", style = MaterialTheme.typography.headlineMedium.merge(BetarMono))
             }
-            androidx.compose.foundation.layout.Spacer(Modifier.height(24.dp))
-
-            Text("Display name", style = MaterialTheme.typography.titleMedium)
-            androidx.compose.foundation.layout.Spacer(Modifier.height(8.dp))
-            Text(
-                "Optional. 3 to 8 characters, letters and digits plus . and _. Shown next to your ID, not instead of it. Not guaranteed to be unique to you, since no server exists to check that.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            BetarField(
+                username,
+                { if (it.length <= 8) username = it },
+                label = "Name · optional",
+                helper = when {
+                    username.isEmpty() -> "No name. People nearby see only your ID."
+                    !usernameValid -> "Use 3 to 8 letters, digits, . or _"
+                    username == picked -> "Picked for you. Change it if you like. Others can pick the same name, so your ID always shows next to it."
+                    else -> "${username.length}/8. Others can pick the same name, so your ID always shows next to it."
+                },
+                isError = !usernameValid,
             )
-            androidx.compose.foundation.layout.Spacer(Modifier.height(10.dp))
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp)
-                    .clip(MaterialTheme.shapes.large)
-                    .background(MaterialTheme.colorScheme.surface)
-                    .border(
-                        2.dp,
-                        if (usernameValid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-                        MaterialTheme.shapes.large,
-                    )
-                    .padding(horizontal = 20.dp),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                BasicTextField(
-                    value = username,
-                    onValueChange = { if (it.length <= 8) username = it },
-                    textStyle = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.onSurface),
-                    singleLine = true,
-                )
-            }
-            androidx.compose.foundation.layout.Spacer(Modifier.height(14.dp))
-
-            val hint = when {
-                username.isEmpty() -> "No display name. Nearby phones will see only your ID."
-                !usernameValid -> "Use 3 to 8 letters, digits, . or _"
-                username == picked -> "Picked for you, change it if you like"
-                else -> null
-            }
-            if (hint != null) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(22.dp).clip(BetarPolygonShapes.cookie9).background(MaterialTheme.colorScheme.tertiary))
-                    androidx.compose.foundation.layout.Spacer(Modifier.size(10.dp))
-                    Text(
-                        hint,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = if (usernameValid) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
-                    )
-                }
-            }
-            androidx.compose.foundation.layout.Spacer(Modifier.height(16.dp))
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.medium)
-                    .background(MaterialTheme.colorScheme.secondaryContainer)
-                    .padding(18.dp),
-            ) {
-                Text(
-                    "No phone number, no email, nothing to hand over. Panic wipe or reinstalling this app both retire this ID for good and start over with a new one.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                )
-            }
+            Spacer(Modifier.height(20.dp))
+            InlineNotice(
+                "No phone number. No email. No recovery: if you lose this phone or delete Betar, this ID is gone for good.",
+                Icons.Outlined.Info,
+            )
         }
-        androidx.compose.foundation.layout.Spacer(Modifier.height(12.dp))
-
-        Button(
-            onClick = {
-                if (usernameValid) {
-                    IdentityStore.save(context, username)
-                    onDone()
-                }
-            },
-            enabled = usernameValid,
-            modifier = Modifier.fillMaxWidth().height(56.dp),
-        ) { Text("Get started") }
-
-        OutlinedButton(
-            onClick = {
-                // The label promises the picked name, so save that, not an empty name.
-                IdentityStore.save(context, picked)
+        Spacer(Modifier.height(12.dp))
+        BetarButton(
+            "Continue",
+            {
+                IdentityStore.save(context, username)
                 onDone()
             },
-            modifier = Modifier.fillMaxWidth().height(56.dp).padding(top = 8.dp),
-        ) { Text("Skip, use the picked name") }
+            enabled = usernameValid,
+            big = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }

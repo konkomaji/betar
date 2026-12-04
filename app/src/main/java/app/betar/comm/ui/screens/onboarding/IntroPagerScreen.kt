@@ -1,152 +1,108 @@
 package app.betar.comm.ui.screens.onboarding
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.IconButton
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CellTower
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.NoAccounts
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.betar.comm.R
-import kotlinx.coroutines.launch
+import app.betar.comm.ui.components.BetarButton
+import app.betar.comm.ui.components.BetarButtonStyle
+import app.betar.comm.ui.components.BetarSheet
+import app.betar.comm.ui.components.IconTile
+import app.betar.comm.ui.theme.BetarColors
 
 /**
- * Three swipeable illustrated panels, rewritten 2026-11-01 for the pivot (disaster-safety app
- * to censorship-resistant social and chat platform). The three old strings
- * (R.string.onboarding_panel_1/2/3) were generic enough to survive content-wise, but didn't
- * carry the new tagline, so this screen uses local literals instead of those resource strings;
- * a later pass should fold these into strings.xml/values-bn for real localization, not attempted
- * here since a parallel pass owns that shared file this session. The illustration itself is a
- * placeholder block (this pass has no illustration asset pipeline), left honestly blank rather
- * than faked.
- *
- * Read-aloud is a stub: no TTS engine is wired up yet, so the button is present (per the
- * brief's accessibility requirement, "every icon has a spoken label") but does nothing on tap
- * beyond existing. A real implementation needs android.speech.tts.TextToSpeech wired to the
- * panel copy, not attempted this pass.
+ * Welcome (redesign 2026-12-04, preview `welcome` and `how`). One screen, not a pager: the
+ * Relay Dots mark, the name, the tagline and three plain promises, then Get started. How Betar
+ * works opens as a sheet. The function keeps its old name so the onboarding steps stay the same.
  */
 @Composable
 fun IntroPagerScreen(onFinished: () -> Unit) {
-    val panels = listOf(
-        "Social and chat that keeps working, no matter who tries to shut it off.",
-        "Your phone talks to nearby phones directly. They relay for each other too, so a message can reach someone far outside your own radio range over time.",
-        "No server, no account to ban, no phone number, no email. Just a key pair generated on your own device.",
-    )
-    val pagerState = rememberPagerState(pageCount = { panels.size })
-    val scope = rememberCoroutineScope()
-
-    Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.End) {
-            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
-            Text(
-                stringResource(R.string.onboarding_skip),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.clickable { onFinished() },
-                style = MaterialTheme.typography.titleSmall,
-            )
-        }
-
-        HorizontalPager(state = pagerState, modifier = Modifier.weight(1f).fillMaxWidth()) { page ->
-            Column(
-                modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                // Illustration placeholder: no asset pipeline exists yet for these this pass.
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(220.dp)
-                        .clip(MaterialTheme.shapes.large)
-                        .background(MaterialTheme.colorScheme.surfaceVariant),
-                )
-                androidx.compose.foundation.layout.Spacer(Modifier.height(24.dp))
-                Text(
-                    panels[page],
-                    style = MaterialTheme.typography.headlineMedium,
-                    textAlign = TextAlign.Center,
-                )
-                androidx.compose.foundation.layout.Spacer(Modifier.height(20.dp))
-                Row(
-                    modifier = Modifier
-                        .clip(MaterialTheme.shapes.medium)
-                        .background(MaterialTheme.colorScheme.secondaryContainer)
-                        .padding(horizontal = 22.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    val playColor = MaterialTheme.colorScheme.primary
-                    IconButton(onClick = { /* TODO: no TTS engine wired yet, see class doc */ }, modifier = Modifier.size(24.dp)) {
-                        // No material-icons dependency in this project (out of this screen's
-                        // scope to add); a plain triangle stands in for a play glyph.
-                        androidx.compose.foundation.Canvas(Modifier.size(16.dp)) {
-                            val path = androidx.compose.ui.graphics.Path().apply {
-                                moveTo(0f, 0f)
-                                lineTo(size.width, size.height / 2f)
-                                lineTo(0f, size.height)
-                                close()
-                            }
-                            drawPath(path, color = playColor)
-                        }
-                    }
-                    androidx.compose.foundation.layout.Spacer(Modifier.size(10.dp))
-                    Text(stringResource(R.string.onboarding_read_aloud), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall)
-                }
-            }
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 24.dp),
-            verticalAlignment = Alignment.CenterVertically,
+    var howOpen by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 16.dp)) {
+        Column(
+            Modifier.weight(1f).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(22.dp, Alignment.CenterVertically),
         ) {
-            Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                repeat(panels.size) { i ->
-                    Box(
-                        modifier = Modifier
-                            .height(10.dp)
-                            .width(if (i == pagerState.currentPage) 26.dp else 10.dp)
-                            .clip(CircleShape)
-                            .background(if (i == pagerState.currentPage) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
-                    )
-                }
+            Icon(painterResource(R.drawable.ic_relay_dots), null, tint = colors.primary, modifier = Modifier.size(76.dp))
+            Column {
+                Text("Betar", fontSize = 52.sp, lineHeight = 54.sp, fontWeight = FontWeight.Bold)
+                Text("বেতার · \u201Cwithout wire\u201D", style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
             }
-            IconButton(
-                onClick = {
-                    // Real bug fixed here: this used to only ever call onFinished() on the last
-                    // page and do nothing at all on pages 1-2 (a CoroutineScope was needed for
-                    // animateScrollToPage, punted in an earlier pass), so the "always enabled"
-                    // next arrow the design calls for (Workflow Map FLOW 1) was silently dead on
-                    // two of the three panels -- found via a real on-device tap that did nothing.
-                    if (pagerState.currentPage == panels.lastIndex) {
-                        onFinished()
-                    } else {
-                        scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
-                    }
-                },
-                modifier = Modifier.size(64.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
-            ) {
-                Text("→", color = Color.White, style = MaterialTheme.typography.headlineSmall)
+            Text(
+                "Social and chat that keeps working, no matter who tries to shut it off.",
+                style = MaterialTheme.typography.titleLarge,
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Promise(Icons.Rounded.CellTower, "Reaches people nearby over Bluetooth and Wi-Fi, even with no internet.")
+                Promise(Icons.Rounded.NoAccounts, "No account. No phone number. No email.")
+                Promise(Icons.Rounded.Lock, "Every private chat is end-to-end encrypted.")
             }
+        }
+        Spacer(Modifier.height(16.dp))
+        BetarButton("Get started", onFinished, big = true, modifier = Modifier.fillMaxWidth())
+        BetarButton("How Betar works", { howOpen = true }, style = BetarButtonStyle.Text, modifier = Modifier.align(Alignment.CenterHorizontally))
+    }
+
+    if (howOpen) {
+        BetarSheet(onDismiss = { howOpen = false }) {
+            Text("How Betar works", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+            HowItem(Icons.Rounded.CellTower, colors.primary, "Phone to phone", "Posts and messages hop between nearby phones over Bluetooth and Wi-Fi Direct, so they reach people you never meet.")
+            HowItem(Icons.Rounded.GridView, Color(0xFF5856D6), "Areas", "Public posts belong to an area, from your block to your country. Pick one to read its feed.")
+            HowItem(Icons.Rounded.Public, BetarColors.extended.relay, "Relays when anyone is online", "When any phone in the chain reaches the internet, it shares through open Nostr relays. Anyone can run one. None can switch Betar off.")
+            HowItem(Icons.Rounded.Key, Color(0xFFFF9500), "Your phone is your account", "Your ID comes from a key made on this phone. Nobody can ban it. Nobody can recover it.")
+            HowItem(Icons.Rounded.Groups, Color(0xFF34A0A4), "Readers add context", "No one deletes posts. People attach notes with sources, and your phone decides what to show.")
+        }
+    }
+}
+
+@Composable
+private fun Promise(icon: ImageVector, text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        IconTile(icon, MaterialTheme.colorScheme.primary, size = 36.dp)
+        Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun HowItem(icon: ImageVector, color: Color, title: String, body: String) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        IconTile(icon, color, size = 36.dp)
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
