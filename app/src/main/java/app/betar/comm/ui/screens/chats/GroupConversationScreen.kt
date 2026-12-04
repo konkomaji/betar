@@ -1,27 +1,30 @@
 package app.betar.comm.ui.screens.chats
 
-import app.betar.comm.ui.theme.BetarColors
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.PersonRemove
+import androidx.compose.material.icons.rounded.SyncAlt
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,30 +35,32 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.betar.comm.MeshApplication
 import app.betar.comm.R
 import app.betar.comm.messaging.GroupMessenger
-import app.betar.comm.messaging.GroupPost
 import app.betar.comm.messaging.GroupSession
+import app.betar.comm.ui.components.BetarButton
+import app.betar.comm.ui.components.BetarButtonStyle
+import app.betar.comm.ui.components.BetarTopBar
+import app.betar.comm.ui.components.CircleIconButton
+import app.betar.comm.ui.components.EmptyState
+import app.betar.comm.ui.components.GroupedCard
+import app.betar.comm.ui.components.ListRow
+import app.betar.comm.ui.components.SectionHeader
+import app.betar.comm.ui.theme.BetarColors
 import kotlinx.coroutines.delay
 
 /**
- * DESIGN-BRIEF.md §9 screens 16 (group conversation) and 17 (message long-press floating
- * toolbar, shared with DirectConversationScreen's implementation).
+ * Private MLS group thread (redesign 2026-12-04, preview `group` and `groupinfo`).
  *
- * The header reminder says the group is members-only. Before 2026-11-27 this screen showed the
- * Channel warning ("anyone who knows the name and passphrase can read this"), which is false for
- * an MLS group: reading needs a Welcome from an existing member.
- *
- * "Manage group" exposes the manual, paste-the-hex membership tools [GroupMessenger] supports:
- * apply a Commit from another member, remove a member, rotate this device's own keys, and delete
- * the group locally. Same out-of-band distribution model as add-member in [CreateGroupScreen].
+ * The header says the group is members-only and end-to-end. The info button and the title open
+ * Group info, which holds the manual membership tools [GroupMessenger] supports: apply a change
+ * from another member, remove a member, update this phone's keys, and delete the group locally.
+ * Changes still travel by hand (copy and paste), same as adding a member in [CreateGroupScreen].
  */
 @Composable
 fun GroupConversationScreen(selectorHex: String, onBack: () -> Unit) {
@@ -63,7 +68,7 @@ fun GroupConversationScreen(selectorHex: String, onBack: () -> Unit) {
     val group = app.groupMessenger
     val session = remember(selectorHex) { group.sessions.find { it.selectorHex == selectorHex } } ?: return
     var draft by remember { mutableStateOf("") }
-    var manageOpen by remember { mutableStateOf(false) }
+    var infoOpen by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         while (true) {
@@ -72,65 +77,58 @@ fun GroupConversationScreen(selectorHex: String, onBack: () -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
-        BackTopBar(session.label, onBack)
-        Text(
-            stringResource(R.string.group_members_only_reminder),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.secondaryContainer)
-                .padding(10.dp),
+    if (infoOpen) {
+        BackHandler { infoOpen = false }
+        GroupInfoScreen(group, session, onBack = { infoOpen = false }, onLeft = onBack)
+        return
+    }
+
+    Column(Modifier.fillMaxSize().imePadding()) {
+        ThreadHeader(
+            title = session.label,
+            subtitle = "End-to-end · members only",
+            subtitleIcon = Icons.Rounded.Lock,
+            avatar = { SymbolAvatar(Icons.Rounded.Groups, 36.dp) },
+            onBack = onBack,
+            onOpenInfo = { infoOpen = true },
+            trailing = {
+                CircleIconButton(Icons.Outlined.Info, "Group info", { infoOpen = true }, tint = MaterialTheme.colorScheme.primary, filled = false)
+            },
         )
         if (session.possiblyLostAccess) {
-            Text(
+            InlineNotice(
                 stringResource(R.string.group_lost_access_banner),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(BetarColors.extended.warningContainer)
-                    .padding(10.dp),
+                Icons.Rounded.WarningAmber,
+                warning = true,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                action = { BetarButton("Fix", { infoOpen = true }, style = BetarButtonStyle.Gray, small = true) },
             )
         }
-        TextButton(onClick = { manageOpen = !manageOpen }, modifier = Modifier.padding(horizontal = 4.dp)) {
-            Text(stringResource(if (manageOpen) R.string.group_manage_hide else R.string.group_manage_show))
-        }
-        if (manageOpen) {
-            GroupManagePanel(
-                group = group,
-                session = session,
-                onLeft = onBack,
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-            )
+        if (session.posts.isEmpty()) {
+            Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center) {
+                EmptyState(
+                    icon = Icons.Rounded.Groups,
+                    title = "No messages yet",
+                    body = stringResource(R.string.group_members_only_reminder) + ". Say hello.",
+                )
+            }
         } else {
-            LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(session.posts) { post -> GroupPostBubble(post) }
+            // Posts are newest first, so the list is drawn from the bottom up.
+            LazyColumn(
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                reverseLayout = true,
+                contentPadding = PaddingValues(12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                items(session.posts, key = { it.idHex }) { post -> ChatBubble(post.text, post.fromMe) }
             }
         }
-        Row(modifier = Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedTextField(
-                value = draft,
-                onValueChange = { draft = it },
-                placeholder = { Text(stringResource(R.string.message_label)) },
-                modifier = Modifier.weight(1f),
-            )
-            Button(onClick = { if (draft.isNotBlank()) group.send(session, draft); draft = "" }) {
-                Text(stringResource(R.string.action_send))
-            }
-        }
+        ChatComposer(draft, { draft = it }, onSend = { group.send(session, draft); draft = "" })
     }
 }
 
 @Composable
-private fun GroupManagePanel(
-    group: GroupMessenger,
-    session: GroupSession,
-    onLeft: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val clipboard = LocalClipboardManager.current
+private fun GroupInfoScreen(group: GroupMessenger, session: GroupSession, onBack: () -> Unit, onLeft: () -> Unit) {
     var commitInput by remember { mutableStateOf("") }
     var applyResult by remember { mutableStateOf<Boolean?>(null) }
     var removeInput by remember { mutableStateOf("") }
@@ -139,63 +137,109 @@ private fun GroupManagePanel(
     var selfUpdateFailed by remember { mutableStateOf(false) }
     var selfUpdateCommitHex by remember { mutableStateOf<String?>(null) }
     var confirmLeave by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
 
-    Column(
-        modifier = modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        // Apply a Commit from another member (add / remove / key rotation).
-        OutlinedTextField(
-            value = commitInput,
-            onValueChange = { commitInput = it; applyResult = null },
-            label = { Text(stringResource(R.string.group_apply_commit_label)) },
-            modifier = Modifier.fillMaxWidth().heightIn(max = 140.dp),
-        )
-        Button(onClick = {
-            applyResult = group.processCommit(session, commitInput)
-            if (applyResult == true) commitInput = ""
-        }) { Text(stringResource(R.string.group_apply_commit_button)) }
-        applyResult?.let { ok ->
+    Column(Modifier.fillMaxSize().background(BetarColors.extended.groupedBackground).imePadding()) {
+        BetarTopBar(title = "Group info", onBack = onBack, backLabel = session.label)
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+            Column(
+                Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                SymbolAvatar(Icons.Rounded.Groups, 88.dp)
+                Text(session.label, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+                Text("Members only · end-to-end (MLS)", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            }
+
+            SectionHeader("Apply a change", inset = true)
+            GroupedCard {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    BetarField(
+                        commitInput,
+                        { commitInput = it; applyResult = null },
+                        label = stringResource(R.string.group_apply_commit_label),
+                        singleLine = false,
+                        minLines = 2,
+                        mono = true,
+                        helper = applyResult?.let { stringResource(if (it) R.string.group_apply_commit_applied else R.string.group_apply_commit_failed) },
+                        isError = applyResult == false,
+                    )
+                    BetarButton(
+                        stringResource(R.string.group_apply_commit_button),
+                        {
+                            applyResult = group.processCommit(session, commitInput)
+                            if (applyResult == true) commitInput = ""
+                        },
+                        icon = Icons.Rounded.SyncAlt,
+                        enabled = commitInput.isNotBlank(),
+                    )
+                }
+            }
             Text(
-                stringResource(if (ok) R.string.group_apply_commit_applied else R.string.group_apply_commit_failed),
-                color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                "When someone adds or removes a member, or updates keys, they send every member a change. Paste it here.",
                 style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 32.dp, vertical = 8.dp),
             )
-        }
 
-        // Remove a member.
-        OutlinedTextField(
-            value = removeInput,
-            onValueChange = { removeInput = it; removeFailed = false },
-            label = { Text(stringResource(R.string.group_remove_member_label)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Button(onClick = {
-            val output = group.removeMember(session, removeInput)
-            removeFailed = output == null
-            removeCommitHex = output?.commitBytes?.toHex()
-            if (output != null) removeInput = ""
-        }) { Text(stringResource(R.string.group_remove_member_button)) }
-        if (removeFailed) {
-            Text(stringResource(R.string.group_remove_member_failed), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-        }
-        removeCommitHex?.let { CommitOutput(stringResource(R.string.group_remove_member_commit_label), it) { clipboard.setText(AnnotatedString(it)) } }
+            SectionHeader("Remove a member", inset = true)
+            GroupedCard {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    BetarField(
+                        removeInput,
+                        { removeInput = it; removeFailed = false },
+                        label = stringResource(R.string.group_remove_member_label),
+                        mono = true,
+                        helper = if (removeFailed) stringResource(R.string.group_remove_member_failed) else null,
+                        isError = removeFailed,
+                    )
+                    BetarButton(
+                        stringResource(R.string.group_remove_member_button),
+                        {
+                            val output = group.removeMember(session, removeInput)
+                            removeFailed = output == null
+                            removeCommitHex = output?.commitBytes?.toHex()
+                            if (output != null) removeInput = ""
+                        },
+                        style = BetarButtonStyle.Gray,
+                        icon = Icons.Rounded.PersonRemove,
+                        enabled = removeInput.isNotBlank(),
+                    )
+                    removeCommitHex?.let { HexOutputCard(stringResource(R.string.group_remove_member_commit_label), it) }
+                }
+            }
 
-        // Rotate own keys.
-        OutlinedButton(onClick = {
-            val commit = group.selfUpdate(session)
-            selfUpdateFailed = commit == null
-            selfUpdateCommitHex = commit?.toHex()
-        }) { Text(stringResource(R.string.group_self_update_button)) }
-        if (selfUpdateFailed) {
-            Text(stringResource(R.string.group_self_update_failed), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-        }
-        selfUpdateCommitHex?.let { CommitOutput(stringResource(R.string.group_self_update_commit_label), it) { clipboard.setText(AnnotatedString(it)) } }
+            SectionHeader("Your keys", inset = true)
+            GroupedCard {
+                ListRow(
+                    stringResource(R.string.group_self_update_button),
+                    subtitle = if (selfUpdateFailed) stringResource(R.string.group_self_update_failed) else "Makes new keys for you in this group",
+                    icon = Icons.Rounded.Key,
+                    iconColor = androidx.compose.ui.graphics.Color(0xFFFF9500),
+                    onClick = {
+                        val commit = group.selfUpdate(session)
+                        selfUpdateFailed = commit == null
+                        selfUpdateCommitHex = commit?.toHex()
+                    },
+                )
+                selfUpdateCommitHex?.let {
+                    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
+                        HexOutputCard(stringResource(R.string.group_self_update_commit_label), it)
+                    }
+                }
+            }
 
-        // Delete locally.
-        OutlinedButton(onClick = { confirmLeave = true }) {
-            Text(stringResource(R.string.group_leave_button), color = MaterialTheme.colorScheme.error)
+            Spacer(Modifier.height(28.dp))
+            GroupedCard {
+                ListRow(stringResource(R.string.group_leave_button), danger = true, onClick = { confirmLeave = true })
+            }
+            Text(
+                "Other members still list you until one of them removes you.",
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 32.dp, vertical = 8.dp),
+            )
         }
     }
 
@@ -209,45 +253,12 @@ private fun GroupManagePanel(
                     confirmLeave = false
                     group.leaveGroup(session)
                     onLeft()
-                }) { Text(stringResource(R.string.group_leave_confirm_yes), color = MaterialTheme.colorScheme.error) }
+                }) { Text(stringResource(R.string.group_leave_confirm_yes), color = colors.error) }
             },
             dismissButton = {
                 TextButton(onClick = { confirmLeave = false }) { Text(stringResource(R.string.group_leave_confirm_no)) }
             },
         )
-    }
-}
-
-@Composable
-private fun CommitOutput(label: String, commitHex: String, onCopy: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(label, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall)
-        Text(commitHex, style = MaterialTheme.typography.bodySmall, maxLines = 2)
-        TextButton(onClick = onCopy) { Text(stringResource(R.string.group_copy_commit)) }
-    }
-}
-
-@Composable
-private fun GroupPostBubble(post: GroupPost) {
-    var menuOpen by remember { mutableStateOf(false) }
-    val clipboard = LocalClipboardManager.current
-    Box {
-        Box(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.surface, MaterialTheme.shapes.medium)
-                .combinedClickable(onClick = {}, onLongClick = { menuOpen = true })
-                .padding(12.dp),
-        ) {
-            Text(post.text, style = MaterialTheme.typography.bodyLarge)
-        }
-        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.chats_message_action_resend)) }, onClick = { menuOpen = false })
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.chats_message_action_copy)) },
-                onClick = { clipboard.setText(AnnotatedString(post.text)); menuOpen = false },
-            )
-            DropdownMenuItem(text = { Text(stringResource(R.string.chats_message_action_delete_for_me)) }, onClick = { menuOpen = false })
-        }
     }
 }
 

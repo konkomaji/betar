@@ -21,7 +21,8 @@ private const val PERSIST_DELIMITER = "\n"
 // board someone might check hours later), not ephemeral chat -- longer TTL than plain broadcast's.
 private const val CHANNEL_EXPIRES_SECONDS = 7L * 24L * 3600L
 
-data class ChannelPost(val text: String, val idHex: String)
+/** [fromMe] is true for posts this device sent in this app session (see [ChannelSession.sentIds]). */
+data class ChannelPost(val text: String, val idHex: String, val fromMe: Boolean = false)
 
 /**
  * One joined channel's live state. `channel` and `selectorHex` are fixed for the session's
@@ -32,6 +33,10 @@ class ChannelSession(val label: String, internal val channel: FfiChannel) {
     val selectorHex: String = channel.selectorHex()
     val posts = mutableStateListOf<ChannelPost>()
     internal val seenEnvelopeIds = mutableSetOf<String>()
+
+    /** Envelope IDs this device sent. In memory only: after a restart, own older posts show as
+     *  incoming, because a channel post carries no sender (anyone with the passphrase can post). */
+    internal val sentIds = mutableSetOf<String>()
 }
 
 /**
@@ -136,6 +141,7 @@ class ChannelMessenger(private val context: Context, private val coordinator: Me
             expiresAt = (now + CHANNEL_EXPIRES_SECONDS).toULong(),
             sealed = sealed,
         )
+        runCatching { envelopeUnpack(bytes).idHex }.getOrNull()?.let { session.sentIds.add(it) }
         try {
             coordinator.node().composeLocal(bytes, now.toULong())
         } catch (e: Exception) {
@@ -166,7 +172,7 @@ class ChannelMessenger(private val context: Context, private val coordinator: Me
                 // a matching selector shouldn't crash the poll loop.
                 continue
             }
-            session.posts.add(0, ChannelPost(text, parsed.idHex)) // newest first
+            session.posts.add(0, ChannelPost(text, parsed.idHex, fromMe = idHex in session.sentIds)) // newest first
         }
     }
 }

@@ -37,7 +37,9 @@ private const val GROUP_IDS_DELIMITER = ","
  *  heuristic, not a definite "you were removed" signal. */
 private const val LOST_ACCESS_FAILURE_THRESHOLD = 3
 
-data class GroupPost(val text: String, val idHex: String)
+/** [fromMe] is true for posts this device sent. MLS cannot decrypt its own application messages,
+ *  so own posts are added locally in [GroupMessenger.send] and never come back through the store. */
+data class GroupPost(val text: String, val idHex: String, val fromMe: Boolean = false)
 
 /** One joined/founded MLS group's live state -- `handle` is a real, mutable `FfiMlsGroupHandle`
  *  (add-member/process-commit/seal/open all advance its epoch), unlike [ChannelSession]'s
@@ -298,7 +300,7 @@ class GroupMessenger(
         // possiblyLostAccess. Show it locally instead.
         runCatching { envelopeUnpack(envelopeBytes).idHex }.getOrNull()?.let { idHex ->
             session.seenEnvelopeIds.add(idHex)
-            session.posts.add(0, GroupPost(text, idHex))
+            session.posts.add(0, GroupPost(text, idHex, fromMe = true))
         }
         try {
             coordinator.node().composeLocal(envelopeBytes, now.toULong())

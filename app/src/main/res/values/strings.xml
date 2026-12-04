@@ -36,42 +36,42 @@
     <string name="direct_waiting_handshake">Waiting for handshake to complete (both devices need mesh contact)…</string>
 
     <!-- Channel (passphrase-derived shared board, unsigned; see class doc) -->
-    <string name="channel_passphrase_label">Passphrase (e.g. \"north-gate-42\")</string>
+    <string name="channel_passphrase_label">Passphrase</string>
     <string name="channel_join_button">Join</string>
 
     <!-- Group (MLS, real membership; see class doc for the manual key-exchange flow) -->
     <string name="group_title">Group</string>
-    <string name="group_label_hint">Group name (local label only)</string>
+    <string name="group_label_hint">Group name</string>
     <string name="group_create_button">Create</string>
-    <string name="group_my_key_package_button">Show my key package (to be invited)</string>
-    <string name="group_add_member_label">New member\'s key package</string>
+    <string name="group_my_key_package_button">Copy my invite key</string>
+    <string name="group_add_member_label">New member\'s invite key</string>
     <string name="group_add_member_button">Add</string>
-    <string name="group_add_member_commit_label">Commit -- share with every other existing member:</string>
-    <string name="group_add_member_welcome_label">Welcome -- share with the new member only:</string>
-    <string name="group_apply_commit_label">Commit (from someone else adding a member)</string>
+    <string name="group_add_member_commit_label">Change for current members. Send it to every other member.</string>
+    <string name="group_add_member_welcome_label">Invite for the new member. Send it to them only.</string>
+    <string name="group_apply_commit_label">Paste a change from another member</string>
     <string name="group_apply_commit_button">Apply</string>
-    <string name="group_apply_commit_failed">Commit didn\'t apply -- wrong group or stale epoch</string>
-    <string name="group_apply_commit_applied">Commit applied</string>
+    <string name="group_apply_commit_failed">This change did not apply. It is for another group, or a newer change is missing.</string>
+    <string name="group_apply_commit_applied">Change applied</string>
     <string name="you_privacy_onion_title">Help hide where posts come from</string>
     <string name="you_privacy_onion_body">Lets nearby Betar users pass layered-encrypted traffic through your phone, so it\'s harder to tell which phone a post really started from. To do this your phone shares its long-term network key with nearby phones, which makes it easier to recognize if someone sees that key again somewhere else. Off by default. This feature is still experimental and has not been tested across real devices yet.</string>
     <string name="you_privacy_onion_relays">Relays nearby right now: %1$d</string>
     <string name="group_members_only_reminder">Only members of this group can read it</string>
     <string name="group_manage_show">Manage group</string>
     <string name="group_manage_hide">Hide group tools</string>
-    <string name="group_remove_member_label">Member\'s fingerprint to remove</string>
+    <string name="group_remove_member_label">Fingerprint of the member to remove</string>
     <string name="group_remove_member_button">Remove member</string>
-    <string name="group_remove_member_failed">Couldn\'t remove -- check the fingerprint is a current member, not you</string>
-    <string name="group_remove_member_commit_label">Commit -- share with every remaining member, not the removed one:</string>
-    <string name="group_self_update_button">Rotate my group keys</string>
-    <string name="group_self_update_failed">Key rotation failed</string>
-    <string name="group_self_update_commit_label">Commit -- share with every other member:</string>
-    <string name="group_copy_commit">Copy commit</string>
-    <string name="group_leave_button">Delete group from this device</string>
-    <string name="group_leave_confirm_title">Delete this group from this device?</string>
+    <string name="group_remove_member_failed">Could not remove. Check that the fingerprint belongs to a current member who is not you.</string>
+    <string name="group_remove_member_commit_label">Change for remaining members. Do not send it to the removed member.</string>
+    <string name="group_self_update_button">Update my keys</string>
+    <string name="group_self_update_failed">Key update failed</string>
+    <string name="group_self_update_commit_label">Change for members. Send it to every other member.</string>
+    <string name="group_copy_commit">Copy</string>
+    <string name="group_leave_button">Delete group from this phone</string>
+    <string name="group_leave_confirm_title">Delete this group from this phone?</string>
     <string name="group_leave_confirm_body">This deletes your copy of the group and its messages here. Other members will still list you as a member until one of them removes you.</string>
     <string name="group_leave_confirm_yes">Delete</string>
     <string name="group_leave_confirm_no">Cancel</string>
-    <string name="group_lost_access_banner">New messages in this group can\'t be read. Either you\'re missing a commit from another member (ask for it and apply it below), or you were removed from the group.</string>
+    <string name="group_lost_access_banner">New messages here can\'t be read. You may be missing a change from another member. Ask for it and apply it in group info. Or you were removed.</string>
 
 
     <!-- Shared action labels -->
@@ -193,9 +193,9 @@
     <string name="chats_message_action_resend">Resend</string>
     <string name="chats_message_action_copy">Copy</string>
     <string name="chats_message_action_delete_for_me">Delete for me</string>
-    <string name="chats_join_channel_warning_title">Anyone can walk in</string>
+    <string name="chats_join_channel_warning_title">Anyone with the passphrase can read</string>
     <string name="chats_join_channel_warning_body">Anybody who knows this name and passphrase can read everything written in this group, including what was written before they joined. Use it for village notices, not for private things.</string>
-    <string name="chats_open_channel_reminder">Anyone who knows the name and passphrase can read this</string>
+    <string name="chats_open_channel_reminder">Anyone with the passphrase can read this</string>
     <string name="chats_group_open_conversation">Open conversation</string>
 
     <!-- You tab (DESIGN-BRIEF.md §9 screens 33-39) -->
