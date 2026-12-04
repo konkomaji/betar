@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://konkomaji.github.io/betar/sitemap.xml

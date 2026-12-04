@@ -8,7 +8,7 @@
 [![Android](https://img.shields.io/badge/Android-12%2B-lightgrey)](#building)
 [![Code licence](https://img.shields.io/badge/code%20licence-AGPL--3.0--or--later-lightgrey)](LICENSE)
 
-**[Website](https://konkomaji.github.io/betar/)** &middot; **[Releases](https://github.com/konkomaji/betar/releases)** &middot; **[Changelog](CHANGELOG.md)** &middot; **[Protocol: Project Mesh](https://github.com/konkomaji/project-mesh)**
+**[Releases](https://github.com/konkomaji/betar/releases)** &middot; **[Changelog](CHANGELOG.md)** &middot; **[Protocol: Project Mesh](https://github.com/konkomaji/project-mesh)**
 
 **Developed by [Konko Maji](https://konkomaji.com/)**
 

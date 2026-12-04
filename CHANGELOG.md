@@ -11,7 +11,13 @@ in the Project Mesh repo for the full dated, narrative build log this file summa
 
 ## [Unreleased]
 
-Work after `0.2.0-prebeta`. Not tagged and not pushed yet.
+Work after `0.2.0-prebeta`. Not tagged yet.
+
+### Removed: website (2026-12-04)
+- GitHub Pages for this repo is turned off. The site at `konkomaji.github.io/betar` is gone.
+- The website files in `docs/` are deleted: the five HTML pages, `llms.txt`, `robots.txt`,
+  `sitemap.xml`, the stylesheet, the old wire-mark logos and banner, and the old screenshots.
+- `docs/design-concepts/` stays. It holds design history that the project-mesh docs link to.
 
 ### Changed: redesign (2026-12-03 and 2026-12-04)
 - New design system. One accent colour (`#0A7A5A` light, `#3DD9A4` dark), light, dark and
