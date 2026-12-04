@@ -16,7 +16,7 @@
 [![Encryption](https://img.shields.io/badge/chat-end--to--end%20encrypted-0A7A5A)](https://github.com/konkomaji/project-mesh/blob/main/docs/CRYPTOGRAPHY.md)
 [![Code licence](https://img.shields.io/badge/code%20licence-AGPL--3.0--or--later-lightgrey)](LICENSE)
 
-**[Releases](https://github.com/konkomaji/betar/releases)** &middot; **[Changelog](CHANGELOG.md)** &middot; **[Protocol: Project Mesh](https://github.com/konkomaji/project-mesh)**
+**[Website](https://konkomaji.com/betar/)** &middot; **[Releases](https://github.com/konkomaji/betar/releases)** &middot; **[Changelog](CHANGELOG.md)** &middot; **[Protocol: Project Mesh](https://github.com/konkomaji/project-mesh)**
 
 **Developed by [Konko Maji](https://konkomaji.com/)**
 
