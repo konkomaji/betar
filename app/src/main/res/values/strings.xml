@@ -5,10 +5,6 @@
     <string name="mesh_relay_notification_text">Advertising and relaying for nearby devices</string>
 
     <!-- Onboarding. English (US) only; localisation was dropped 2026-12-03. -->
-    <string name="onboarding_read_aloud">Read this out</string>
-    <string name="onboarding_skip">Skip</string>
-    <string name="onboarding_panel_1">Works with no internet</string>
-    <string name="onboarding_permissions_title">What to allow</string>
     <string name="onboarding_permission_nearby_title">Nearby devices</string>
     <string name="onboarding_permission_nearby_body">So your phone can see other phones and hand messages to them.</string>
     <string name="onboarding_permission_location_title">Location while using</string>
@@ -16,7 +12,6 @@
     <string name="onboarding_permission_notifications_title">Notifications</string>
     <string name="onboarding_permission_notifications_body">So you hear an alert when the phone is in your pocket.</string>
     <string name="onboarding_permission_no_internet_note">Betar never needs your internet connection to work with people nearby. If any device near you reaches the internet, it bridges content further, but that is never required.</string>
-    <string name="onboarding_permissions_allow_button">Allow these</string>
     <string name="onboarding_battery_title">Keep Betar awake</string>
     <string name="onboarding_battery_warning">Your phone stops apps to save battery. Betar has to stay awake to carry messages.</string>
     <string name="onboarding_battery_manufacturer_heading">On a %1$s phone</string>
@@ -33,14 +28,12 @@
 
     <!-- Messaging (Direct + Broadcast + Channel; Group still deferred) -->
     <string name="message_label">Message</string>
-    <string name="direct_waiting_handshake">Waiting for handshake to complete (both devices need mesh contact)…</string>
 
     <!-- Channel (passphrase-derived shared board, unsigned; see class doc) -->
     <string name="channel_passphrase_label">Passphrase</string>
     <string name="channel_join_button">Join</string>
 
     <!-- Group (MLS, real membership; see class doc for the manual key-exchange flow) -->
-    <string name="group_title">Group</string>
     <string name="group_label_hint">Group name</string>
     <string name="group_create_button">Create</string>
     <string name="group_my_key_package_button">Copy my invite key</string>
@@ -56,8 +49,6 @@
     <string name="you_privacy_onion_body">Lets nearby Betar users pass layered-encrypted traffic through your phone, so it\'s harder to tell which phone a post really started from. To do this your phone shares its long-term network key with nearby phones, which makes it easier to recognize if someone sees that key again somewhere else. Off by default. This feature is still experimental and has not been tested across real devices yet.</string>
     <string name="you_privacy_onion_relays">Relays nearby right now: %1$d</string>
     <string name="group_members_only_reminder">Only members of this group can read it</string>
-    <string name="group_manage_show">Manage group</string>
-    <string name="group_manage_hide">Hide group tools</string>
     <string name="group_remove_member_label">Fingerprint of the member to remove</string>
     <string name="group_remove_member_button">Remove member</string>
     <string name="group_remove_member_failed">Could not remove. Check that the fingerprint belongs to a current member who is not you.</string>
@@ -154,11 +145,9 @@
     <string name="documents_index_about_hint">The name, the Bose tribute, and how Betar relates to Project Mesh.</string>
 
     <!-- Nearby tab (DESIGN-BRIEF.md §9 screens 18-20) -->
-    <string name="nearby_empty_title">No phones nearby yet</string>
     <string name="nearby_empty_body">Your phone keeps looking. Anything you write now is held and handed over the moment somebody comes close.</string>
     <string name="nearby_permission_needed">Permission needed for the mesh to run</string>
     <string name="nearby_enable_bluetooth_first">Turn on Bluetooth first</string>
-    <string name="nearby_carry_for_others_title">Carry for others</string>
     <string name="nearby_carry_for_others_body">Hold and pass on messages for people around you.</string>
     <string name="nearby_detail_link_label">Link</string>
     <string name="nearby_detail_signal_label">Signal</string>
@@ -169,13 +158,9 @@
     <string name="chats_empty_title">How a message travels</string>
     <string name="chats_empty_body">You write it. Your phone holds it until another phone comes close and hands it over. It keeps going until it reaches the person you wrote to.</string>
     <string name="chats_empty_cta">Start by scanning somebody\'s code when you are standing next to them.</string>
-    <string name="chats_new_conversation_title">New conversation</string>
     <string name="chats_new_scan_code">Scan somebody\'s code</string>
-    <string name="chats_new_join_channel">Join a group by name</string>
-    <string name="chats_new_create_group">Start a private group</string>
     <string name="chats_scan_camera_not_wired">Opening camera…</string>
     <string name="chats_scan_camera_denied">Camera access was not given. Type their fingerprint below instead, or show them your own code to scan.</string>
-    <string name="chats_scan_show_my_code">Show my code instead</string>
     <string name="chats_scan_instruction">Hold their phone in the square</string>
     <string name="chats_scan_reason">Stand next to each other. This is the only way to be sure it is really them.</string>
     <string name="chats_scan_manual_entry_label">Or type their fingerprint (64 hex characters)</string>
@@ -185,8 +170,6 @@
     <string name="chats_verify_confirm_button">Yes, they match</string>
     <string name="chats_verify_not_now">Not now</string>
     <string name="chats_verify_qr_description">Scannable code for this identity</string>
-    <string name="chats_show_my_code_title">Show my code</string>
-    <string name="chats_show_my_code_instruction">Let them scan this</string>
     <string name="chats_show_my_code_reason">This code is your fingerprint. Scanning it is the same as them typing it by hand.</string>
     <string name="chats_unverified_banner">You have not stood next to this person yet, so nobody can be sure it is them.</string>
     <string name="chats_verified_banner">Only this person can read these</string>
@@ -201,9 +184,6 @@
     <!-- You tab (DESIGN-BRIEF.md §9 screens 33-39) -->
     <string name="you_row_appearance">Appearance</string>
     <string name="you_row_privacy">Privacy</string>
-    <string name="you_scannable_code_placeholder">Scannable code</string>
-    <string name="you_verification_code_label">Short verification code</string>
-    <string name="you_copy_identity_button">Copy</string>
     <string name="you_appearance_light">Light</string>
     <string name="you_appearance_dark">Dark</string>
     <string name="you_appearance_follow_system">Follow phone</string>
@@ -212,12 +192,4 @@
     <string name="you_privacy_intro">These controls are about this phone, in your hand.</string>
     <string name="you_privacy_decoy_title">Decoy passphrase</string>
     <string name="you_privacy_decoy_body">A second passphrase that opens an ordinary looking, empty Betar.</string>
-    <string name="you_privacy_erase_title">Erase everything</string>
-    <string name="you_privacy_erase_body">Removes your messages, your username and the keys underneath, and permanently retires your ID. Opening Betar again after that creates a brand new one. It cannot be undone, and there is no copy anywhere else.</string>
-    <string name="you_privacy_wiped_title">Everything is gone</string>
-    <string name="you_privacy_wiped_body">Your messages, your username and the keys underneath have been removed from this phone, and your ID is retired for good. There is no copy anywhere else.</string>
-    <string name="you_privacy_hold_to_erase">Hold to erase</string>
-    <string name="you_privacy_keep_holding">Keep holding…</string>
-    <string name="you_privacy_wipe_done">Done</string>
-    <string name="you_privacy_hold_hint">Three seconds. A tap does nothing.</string>
 </resources>
