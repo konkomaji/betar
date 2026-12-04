@@ -183,7 +183,7 @@ private fun YouTab() {
         YouRoute.Appearance -> backBar("Appearance", { route = YouRoute.Home }) { AppearanceScreen() }
         YouRoute.Privacy -> backBar("Privacy", { route = YouRoute.Home }) { PrivacyScreen() }
         YouRoute.Documents -> if (docRoute == null) {
-            backBar("Legal, policies and guide", { route = YouRoute.Home }) {
+            backBar("Documents", { route = YouRoute.Home }) {
                 DocumentsIndexScreen(
                     onOpenPrivacy = { docRoute = DocRoute.Privacy },
                     onOpenTerms = { docRoute = DocRoute.Terms },
@@ -195,7 +195,7 @@ private fun YouTab() {
                 )
             }
         } else {
-            backBar("Document", { docRoute = null }, backLabel = "Legal") {
+            backBar("", { docRoute = null }, backLabel = "Documents") {
                 when (docRoute) {
                     DocRoute.Privacy -> PrivacyDocumentScreen()
                     DocRoute.Terms -> TermsDocumentScreen()

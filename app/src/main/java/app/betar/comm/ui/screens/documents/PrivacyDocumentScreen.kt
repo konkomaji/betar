@@ -23,16 +23,18 @@ fun PrivacyDocumentScreen() {
         summary = "Betar never asks for a phone number or an email address. There is no server, so " +
             "there are no server logs of who you talked to or what you posted. The app does use " +
             "the internet, but only to bridge your local mesh traffic to the open Nostr relay " +
-            "network when any nearby device can reach it, never to send your data anywhere else.",
+            "network when any nearby device can reach it, and to store full-size photos on an image " +
+            "server. It sends your data nowhere else.",
         sections = listOf(
             DocumentSection(stringResource(R.string.doc_privacy_no_have_title), stringResource(R.string.doc_privacy_no_account)),
             DocumentSection(null, stringResource(R.string.doc_privacy_no_analytics)),
             DocumentSection(null, stringResource(R.string.doc_privacy_no_ads)),
             DocumentSection(
                 "Internet use, stated plainly",
-                "Betar requests internet permission for one reason only: bridging local mesh content " +
-                    "to and from the open Nostr relay network once any nearby device reaches the " +
-                    "internet. Nothing is sent to any other destination.",
+                "Betar uses the internet for two things. It bridges local mesh content to and from the " +
+                    "open Nostr relay network once any nearby device reaches the internet. It also " +
+                    "uploads the full-size photo of a post to a Blossom image server, while the mesh " +
+                    "carries only a small preview. Nothing is sent anywhere else.",
             ),
             DocumentSection(stringResource(R.string.doc_privacy_stored_title), stringResource(R.string.doc_privacy_stored_body)),
             DocumentSection(stringResource(R.string.doc_privacy_nearby_title), stringResource(R.string.doc_privacy_nearby_body)),
