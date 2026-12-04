@@ -57,7 +57,6 @@ English (US) only.
 - There has been **no independent security audit**.
 - Some screens still use the old design: group and channel threads, Nearby, onboarding and the
   settings detail screens.
-- The launcher icon still uses the old logo. The new Relay Dots logo is only inside the app.
 - iOS comes later. LoRa radio support is Phase 3 planning.
 
 Do not rely on Betar for anything where a failure could put you at risk.

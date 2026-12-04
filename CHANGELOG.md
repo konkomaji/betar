@@ -27,7 +27,9 @@ Work after `0.2.0-prebeta`. Not tagged and not pushed yet.
 - Chats list and direct thread redesigned.
 - You redesigned as grouped settings. One shared My code page shows your QR and ID. The QR uses
   error correction H, because the Relay Dots logo sits at its centre.
-- The logo is now Relay Dots inside the app. The launcher icon still uses the old mark.
+- The logo is now Relay Dots, inside the app and on the launcher icon (white on the accent green).
+  The relay notification uses the same mark.
+- The `core` submodule now points at a project-mesh commit with the 16 KB page flags.
 - Caution banners are amber. Real errors stay red.
 - minSdk is now 31 (Android 12). It was 26. Every code path for older versions is removed.
 - Onboarding has four steps: intro, identity, permissions and battery guidance.
